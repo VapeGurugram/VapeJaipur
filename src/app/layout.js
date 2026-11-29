@@ -28,6 +28,22 @@ const KEYWORDS = [
   "vape store cyber city",
   "vape shop cyber hub",
   "vape shop cyber city gurugram",
+  "vape flavours gurugram",
+  "best vape flavours gurgaon",
+  "vape blog gurugram",
+  "online vape delivery gurugram",
+  "remote vape delivery gurugram",
+  "best vape shop in gurugram",
+  "vape shop open now gurugram",
+  "e cigarette shop gurugram",
+  "pod vape gurugram",
+  "vape price gurugram",
+  "vape shop gurugram contact",
+  "vape shop gurugram faq",
+  "fruity vape flavours gurugram",
+  "ice vape flavours gurugram",
+  "dessert vape flavours gurugram",
+  "vape shop near me open now",
   ...locations.map((l) => `vape shop ${l.name.toLowerCase()}`),
 ];
 
@@ -189,15 +205,19 @@ export default function RootLayout({ children }) {
                 <Link href="/shop?category=AAOK+VAPE">AAOK Vapes</Link>
                 <Link href="/shop?category=VAPE+KITS">Vape Kits</Link>
                 <Link href="/shop?category=TEREA">Terea</Link>
+                <Link href="/flavours">Vape Flavours</Link>
+                <Link href="/blog">Blog</Link>
               </div>
 
               <div className="footer-col">
                 <h4>Customer Support</h4>
                 <a href="https://wa.me/919828275698" target="_blank" rel="noreferrer">WhatsApp 24/7 Support</a>
-                <Link href="#">Shipping & Delivery Policy</Link>
-                <Link href="#">Refund & Return Policy</Link>
-                <Link href="#">Terms & Conditions</Link>
-                <Link href="#">Privacy Policy</Link>
+                <Link href="/contact">Contact Us</Link>
+                <Link href="/faq">FAQ</Link>
+                <Link href="/shipping-policy">Shipping & Delivery Policy</Link>
+                <Link href="/refund-policy">Refund & Return Policy</Link>
+                <Link href="/terms-conditions">Terms & Conditions</Link>
+                <Link href="/privacy-policy">Privacy Policy</Link>
               </div>
 
               <div className="footer-col">

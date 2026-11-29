@@ -38,7 +38,10 @@ function NavigationLinks({ handleNavLinkClick }) {
       <Link href="/shop?category=IGET+VAPE" className={isLinkActive('/shop', 'IGET VAPE') ? 'active' : ''} onClick={handleNavLinkClick}>IGET VAPE</Link>
       <Link href="/shop?category=VAPE+KITS" className={isLinkActive('/shop', 'VAPE KITS') ? 'active' : ''} onClick={handleNavLinkClick}>VAPE KITS</Link>
       <Link href="/shop?category=TEREA" className={isLinkActive('/shop', 'TEREA') ? 'active' : ''} onClick={handleNavLinkClick}>TEREA</Link>
+      <Link href="/flavours" className={isLinkActive('/flavours', null) ? 'active' : ''} onClick={handleNavLinkClick}>FLAVOURS</Link>
+      <Link href="/blog" className={isLinkActive('/blog', null) ? 'active' : ''} onClick={handleNavLinkClick}>BLOG</Link>
       <Link href="/about" className={isLinkActive('/about', null) ? 'active' : ''} onClick={handleNavLinkClick}>ABOUT US</Link>
+      <Link href="/contact" className={isLinkActive('/contact', null) ? 'active' : ''} onClick={handleNavLinkClick}>CONTACT</Link>
       <div className="nav-drawer-foot">
         <a href="https://wa.me/919828275698" target="_blank" rel="noreferrer" className="nav-drawer-wa" onClick={handleNavLinkClick}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">

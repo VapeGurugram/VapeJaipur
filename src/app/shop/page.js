@@ -27,6 +27,13 @@ export async function generateMetadata({ searchParams }) {
     return {
       title: { absolute: `${category} in Gurugram | Buy Online | Vape Shop Gurugram` },
       description: `Buy premium ${category} vapes and accessories in Gurugram (Gurgaon). Fast delivery to Cyber City, Golf Course Road, Sohna Road & all sectors. 100% authentic products.`,
+      keywords: [
+        `${category.toLowerCase()} gurugram`,
+        `${category.toLowerCase()} gurgaon`,
+        `buy ${category.toLowerCase()} online gurugram`,
+        'vape shop gurugram',
+        'vape shop gurgaon',
+      ],
       alternates: canonical(`/shop?category=${encodeURIComponent(category)}`),
     };
   }
@@ -34,6 +41,17 @@ export async function generateMetadata({ searchParams }) {
   return {
     title: { absolute: "Shop All Vapes in Gurugram | Disposable Vapes & Pods | Vape Shop Gurugram" },
     description: "Browse our complete collection of disposable vapes, vape kits, pods and coils in Gurugram (Gurgaon). Shop top brands like Elf Bar, AAOK, IGET and VOOPOO with fast delivery across the city.",
+    keywords: [
+      'shop vapes online gurugram',
+      'buy vape online gurgaon',
+      'disposable vape shop gurugram',
+      'vape kits gurugram',
+      'elf bar gurugram',
+      'aaok vape gurugram',
+      'iget vape gurugram',
+      'voopoo gurugram',
+      'terea gurugram',
+    ],
     alternates: canonical('/shop'),
   };
 }
