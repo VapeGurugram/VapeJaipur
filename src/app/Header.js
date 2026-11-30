@@ -1,15 +1,105 @@
 'use client';
 
-import { useState, Suspense } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { products } from '../data/products';
 import { useCart } from './CartContext';
+import { BoltIcon, CloseIcon } from './Icons';
+
+const SHOP_MENU = [
+  { label: 'SHOP ALL', href: '/shop' },
+  { label: 'ELF BAR', href: '/shop?category=ELF+BAR+VAPE', category: 'ELF BAR VAPE' },
+  { label: 'AAOK', href: '/shop?category=AAOK+VAPE', category: 'AAOK VAPE' },
+  { label: 'IGET VAPE', href: '/shop?category=IGET+VAPE', category: 'IGET VAPE' },
+  { label: 'VAPE KITS', href: '/shop?category=VAPE+KITS', category: 'VAPE KITS' },
+  { label: 'TEREA', href: '/shop?category=TEREA', category: 'TEREA' },
+];
+
+const ABOUT_MENU = [
+  { label: 'ABOUT US', href: '/about' },
+  { label: 'DELIVERY AREAS', href: '/vape-shop' },
+  { label: 'FAQ', href: '/faq' },
+];
+
+// Hover opens menus only on the desktop bar; inside the mobile drawer they work on tap.
+const isDesktopNav = () => window.matchMedia('(min-width: 1025px)').matches;
+
+function NavDropdown({ id, label, items, isActive, isLinkActive, openMenu, setOpenMenu, onLinkClick }) {
+  const isOpen = openMenu === id;
+  const menuId = `nav-menu-${id}`;
+
+  return (
+    <div
+      className={`nav-dropdown${isOpen ? ' open' : ''}`}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse' && isDesktopNav()) setOpenMenu(id);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse' && isDesktopNav()) setOpenMenu(null);
+      }}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpenMenu(null);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          setOpenMenu(null);
+          e.currentTarget.querySelector('button').focus();
+        }
+      }}
+    >
+      <button
+        type="button"
+        className={`nav-dropdown-toggle${isActive ? ' active' : ''}`}
+        aria-expanded={isOpen}
+        aria-controls={menuId}
+        onClick={(e) => {
+          // A mouse click right after hover-open must not close the menu again.
+          const hoverClick = e.nativeEvent.pointerType === 'mouse' && isDesktopNav();
+          setOpenMenu(isOpen && !hoverClick ? null : id);
+        }}
+      >
+        {label}
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <div className="nav-dropdown-menu" id={menuId}>
+        {items.map(item => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={isLinkActive(item.href, item.category) ? 'active' : ''}
+            onClick={onLinkClick}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function NavigationLinks({ handleNavLinkClick }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const currentCategory = searchParams ? searchParams.get('category') : null;
+  const [openMenu, setOpenMenu] = useState(null);
+
+  // Close the open menu on a click or tap anywhere outside it.
+  useEffect(() => {
+    if (!openMenu) return;
+    const handlePointerDown = (e) => {
+      if (!e.target.closest('.nav-dropdown.open')) setOpenMenu(null);
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  }, [openMenu]);
+
+  const handleMenuLinkClick = () => {
+    setOpenMenu(null);
+    handleNavLinkClick();
+  };
 
   const isLinkActive = (href, categoryParam) => {
     if (categoryParam) {
@@ -32,15 +122,28 @@ function NavigationLinks({ handleNavLinkClick }) {
         </label>
       </div>
       <Link href="/" className={isLinkActive('/', null) ? 'active' : ''} onClick={handleNavLinkClick}>HOME</Link>
-      <Link href="/shop" className={isLinkActive('/shop', null) ? 'active' : ''} onClick={handleNavLinkClick}>SHOP ALL</Link>
-      <Link href="/shop?category=ELF+BAR+VAPE" className={isLinkActive('/shop', 'ELF BAR VAPE') ? 'active' : ''} onClick={handleNavLinkClick}>ELF BAR</Link>
-      <Link href="/shop?category=AAOK+VAPE" className={isLinkActive('/shop', 'AAOK VAPE') ? 'active' : ''} onClick={handleNavLinkClick}>AAOK</Link>
-      <Link href="/shop?category=IGET+VAPE" className={isLinkActive('/shop', 'IGET VAPE') ? 'active' : ''} onClick={handleNavLinkClick}>IGET VAPE</Link>
-      <Link href="/shop?category=VAPE+KITS" className={isLinkActive('/shop', 'VAPE KITS') ? 'active' : ''} onClick={handleNavLinkClick}>VAPE KITS</Link>
-      <Link href="/shop?category=TEREA" className={isLinkActive('/shop', 'TEREA') ? 'active' : ''} onClick={handleNavLinkClick}>TEREA</Link>
+      <NavDropdown
+        id="shop"
+        label="SHOP"
+        items={SHOP_MENU}
+        isActive={pathname === '/shop'}
+        isLinkActive={isLinkActive}
+        openMenu={openMenu}
+        setOpenMenu={setOpenMenu}
+        onLinkClick={handleMenuLinkClick}
+      />
       <Link href="/flavours" className={isLinkActive('/flavours', null) ? 'active' : ''} onClick={handleNavLinkClick}>FLAVOURS</Link>
       <Link href="/blog" className={isLinkActive('/blog', null) ? 'active' : ''} onClick={handleNavLinkClick}>BLOG</Link>
-      <Link href="/about" className={isLinkActive('/about', null) ? 'active' : ''} onClick={handleNavLinkClick}>ABOUT US</Link>
+      <NavDropdown
+        id="about"
+        label="ABOUT"
+        items={ABOUT_MENU}
+        isActive={ABOUT_MENU.some(item => pathname === item.href) || pathname.startsWith('/vape-shop/')}
+        isLinkActive={isLinkActive}
+        openMenu={openMenu}
+        setOpenMenu={setOpenMenu}
+        onLinkClick={handleMenuLinkClick}
+      />
       <Link href="/contact" className={isLinkActive('/contact', null) ? 'active' : ''} onClick={handleNavLinkClick}>CONTACT</Link>
       <div className="nav-drawer-foot">
         <a href="https://wa.me/919828275698" target="_blank" rel="noreferrer" className="nav-drawer-wa" onClick={handleNavLinkClick}>
@@ -175,13 +278,13 @@ export default function Header() {
                   className="search-modal-input"
                 />
                 {searchQuery && (
-                  <button type="button" onClick={() => setSearchQuery('')} className="clear-search-btn">
-                    ✕
+                  <button type="button" onClick={() => setSearchQuery('')} className="clear-search-btn" aria-label="Clear search">
+                    <CloseIcon />
                   </button>
                 )}
               </form>
-              <button onClick={() => setIsSearchOpen(false)} className="close-modal-btn">
-                ✕
+              <button onClick={() => setIsSearchOpen(false)} className="close-modal-btn" aria-label="Close search">
+                <CloseIcon />
               </button>
             </div>
 
@@ -196,7 +299,7 @@ export default function Header() {
                     className="modal-tag-pill"
                     onClick={() => setSearchQuery(tag)}
                   >
-                    ⚡ {tag}
+                    <BoltIcon />{tag}
                   </button>
                 ))}
               </div>
@@ -217,12 +320,6 @@ export default function Header() {
                       <div className="search-item-info">
                         <span className="search-item-title">{product.title}</span>
                         <span className="search-item-price">{product.price}</span>
-                      </div>
-                      <div className="search-item-arrow">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <line x1="5" y1="12" x2="19" y2="12"></line>
-                          <polyline points="12 5 19 12 12 19"></polyline>
-                        </svg>
                       </div>
                     </Link>
                   ))
@@ -251,8 +348,8 @@ export default function Header() {
                 <h3>Shopping Cart</h3>
                 <span className="cart-badge-count">{totalCount} Items</span>
               </div>
-              <button onClick={() => setIsCartOpen(false)} className="close-cart-btn">
-                ✕
+              <button onClick={() => setIsCartOpen(false)} className="close-cart-btn" aria-label="Close cart">
+                <CloseIcon />
               </button>
             </div>
 

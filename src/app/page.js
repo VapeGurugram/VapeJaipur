@@ -1,8 +1,10 @@
+import { Fragment } from 'react';
 import fs from 'fs';
 import path from 'path';
 import Link from 'next/link';
 import HeroImageSlider from './HeroImageSlider';
 import ProductCard from './ProductCard';
+import { BoltIcon, CartIcon, CashIcon, DiamondIcon, GemIcon, PinIcon, RocketIcon, TruckIcon } from './Icons';
 import { products } from '../data/products';
 import { locations } from '../data/locations';
 import { canonical } from '../data/site';
@@ -12,6 +14,31 @@ export const metadata = {
   description: "Vape Shop Gurugram (Gurgaon) – original disposable vapes, vape kits and pods with 30-40 min express delivery to Cyber City, Cyber Hub, Golf Course Road, Sohna Road, MG Road and every sector. Elf Bar, AAOK, IGET, VOOPOO & Terea.",
   alternates: canonical('/'),
 };
+
+const MARQUEE_TOP = [
+  { text: 'DISPOSABLE VAPES', Icon: CartIcon },
+  { text: 'VAPE KITS & PODS', Icon: GemIcon },
+  { text: 'FAST SHIPPING', Icon: RocketIcon },
+  { text: 'TRUSTED IN GURUGRAM', Icon: PinIcon },
+];
+
+const MARQUEE_BOTTOM = [
+  { text: '30-40 MIN DELIVERY', Icon: BoltIcon },
+  { text: 'EXPRESS DELIVERY', Icon: TruckIcon },
+  { text: 'CASH ON DELIVERY & UPI', Icon: CashIcon },
+  { text: 'PREMIUM VAPES', Icon: GemIcon },
+];
+
+// Three copies of the list keep the scroll seamless (the CSS animation moves by one third).
+const renderMarquee = (items) =>
+  [0, 1, 2].map((copy) =>
+    items.map(({ text, Icon }) => (
+      <Fragment key={`${copy}-${text}`}>
+        <span className="marquee-item">{text}<Icon /></span>
+        <span className="marquee-item"><DiamondIcon size="0.7em" /></span>
+      </Fragment>
+    ))
+  );
 
 export default function Home() {
   // Hero images rotate automatically. A third image appears as soon as public/assets/hero-fruity.webp exists.
@@ -69,61 +96,13 @@ export default function Home() {
       <div className="dual-marquee-wrapper">
         <div className="marquee-bar marquee-black">
           <div className="marquee-content marquee-content-right">
-            <span className="marquee-item">DISPOSABLE VAPES 🛒</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">VAPE KITS & PODS 💎</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">FAST SHIPPING 🚀</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">TRUSTED IN GURUGRAM 📍</span>
-            <span className="marquee-item">◆</span>
-            {/* Duplicates for infinite scroll */}
-            <span className="marquee-item">DISPOSABLE VAPES 🛒</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">VAPE KITS & PODS 💎</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">FAST SHIPPING 🚀</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">TRUSTED IN GURUGRAM 📍</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">DISPOSABLE VAPES 🛒</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">VAPE KITS & PODS 💎</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">FAST SHIPPING 🚀</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">TRUSTED IN GURUGRAM 📍</span>
-            <span className="marquee-item">◆</span>
+            {renderMarquee(MARQUEE_TOP)}
           </div>
         </div>
 
         <div className="marquee-bar marquee-blue">
           <div className="marquee-content marquee-content-left">
-            <span className="marquee-item">30-40 MIN DELIVERY ⚡</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">EXPRESS DELIVERY 🚚</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">CASH ON DELIVERY & UPI 💵</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">PREMIUM VAPES 💎</span>
-            <span className="marquee-item">◆</span>
-            {/* Duplicates for infinite scroll */}
-            <span className="marquee-item">30-40 MIN DELIVERY ⚡</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">EXPRESS DELIVERY 🚚</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">CASH ON DELIVERY & UPI 💵</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">PREMIUM VAPES 💎</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">30-40 MIN DELIVERY ⚡</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">EXPRESS DELIVERY 🚚</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">CASH ON DELIVERY & UPI 💵</span>
-            <span className="marquee-item">◆</span>
-            <span className="marquee-item">PREMIUM VAPES 💎</span>
-            <span className="marquee-item">◆</span>
+            {renderMarquee(MARQUEE_BOTTOM)}
           </div>
         </div>
       </div>

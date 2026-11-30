@@ -2423,19 +2423,6 @@ img {
     font-size: 0.85rem;
 }
 
-.search-item-arrow {
-    color: #666;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.25s ease;
-}
-
-.search-result-item:hover .search-item-arrow {
-    color: var(--accent);
-    transform: translateX(5px);
-}
-
 .no-search-results {
     padding: 30px 0;
     text-align: center;
@@ -5744,4 +5731,179 @@ html {
     .ab-btn-row-center .ab-btn {
         width: 100%;
     }
+}
+
+/* ================= Navbar dropdowns ================= */
+.nav-links a,
+.nav-wa-btn {
+    white-space: nowrap;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #c4bdd3;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav-dropdown-toggle:hover,
+.nav-dropdown.open .nav-dropdown-toggle {
+    color: #ffffff;
+    background: rgba(177, 59, 242, 0.14);
+}
+
+.nav-dropdown-toggle.active,
+.nav-dropdown.open .nav-dropdown-toggle.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(139, 44, 245, 0.55), rgba(177, 59, 242, 0.3));
+    border-color: rgba(177, 59, 242, 0.7);
+    box-shadow: 0 0 18px rgba(177, 59, 242, 0.4);
+}
+
+.nav-dropdown-toggle svg {
+    transition: transform 0.25s ease;
+}
+
+.nav-dropdown.open .nav-dropdown-toggle svg {
+    transform: rotate(180deg);
+}
+
+.nav-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    z-index: 110;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 210px;
+    padding: 8px;
+    border-radius: 16px;
+    border: 1px solid rgba(177, 59, 242, 0.45);
+    background: linear-gradient(180deg, #1b0f30 0%, #0e0819 100%);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 24px rgba(177, 59, 242, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+/* keeps hover alive across the gap between the button and the menu */
+.nav-dropdown-menu::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 14px;
+}
+
+.nav-dropdown.open .nav-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.nav-links .nav-dropdown-menu a {
+    display: block;
+    padding: 11px 14px;
+    border-radius: 10px;
+}
+
+@media (max-width: 1280px) {
+    .nav-dropdown-toggle {
+        padding: 8px 10px;
+        font-size: 0.78rem;
+        letter-spacing: 0.5px;
+    }
+}
+
+/* Inside the sidebar drawer the dropdowns become accordions */
+@media (max-width: 1024px) {
+    .nav-dropdown-toggle {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        padding: 16px 22px;
+        border: none;
+        border-left: 3px solid transparent;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 0;
+        font-size: 0.92rem;
+        letter-spacing: 1px;
+    }
+
+    .nav-dropdown-toggle.active,
+    .nav-dropdown.open .nav-dropdown-toggle.active {
+        background: linear-gradient(90deg, rgba(177, 59, 242, 0.3), rgba(177, 59, 242, 0.04));
+        border-left-color: #b13bf2;
+        box-shadow: none;
+    }
+
+    .nav-dropdown-menu {
+        position: static;
+        display: none;
+        gap: 0;
+        min-width: 0;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        background: rgba(0, 0, 0, 0.3);
+        box-shadow: none;
+        transform: none;
+        transition: none;
+    }
+
+    .nav-dropdown-menu::before {
+        display: none;
+    }
+
+    .nav-dropdown.open .nav-dropdown-menu {
+        display: flex;
+        visibility: inherit;
+    }
+
+    .nav-links .nav-dropdown-menu a {
+        padding: 13px 22px 13px 36px;
+        border-radius: 0;
+        font-size: 0.85rem;
+    }
+}
+
+/* ================= Icons used in place of emojis ================= */
+.marquee-item {
+    gap: 9px;
+}
+
+.ab-pill svg {
+    margin-right: 6px;
+    vertical-align: -0.2em;
+}
+
+.modal-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.close-cart-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }

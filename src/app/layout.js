@@ -228,7 +228,7 @@ export default function RootLayout({ children }) {
                     <Link key={slug} href={`/vape-shop/${slug}`}>Vape Shop {area.name}</Link>
                   ) : null;
                 })}
-                <Link href="/vape-shop">All Gurugram Areas →</Link>
+                <Link href="/vape-shop">All Gurugram Areas</Link>
               </div>
             </div>
 

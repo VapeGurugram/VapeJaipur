@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SITE, abs, canonical, toJsonLd, waLink } from '../../data/site';
+import { PinIcon } from '../Icons';
 
 export const metadata = {
   title: { absolute: 'Contact Us | Vape Shop Gurugram – WhatsApp Order & Delivery Help' },
@@ -65,7 +66,7 @@ export default function ContactPage() {
             <span>/</span>
             <span className="current">Contact</span>
           </nav>
-          <span className="ab-pill">📍 Gurugram (Gurgaon), Haryana</span>
+          <span className="ab-pill"><PinIcon />Gurugram (Gurgaon), Haryana</span>
           <h1 className="ab-title">
             Get In <span>Touch</span>
           </h1>
@@ -97,9 +98,9 @@ export default function ContactPage() {
               <h3>{c.title}</h3>
               <p>{c.text}</p>
               {c.action.href.startsWith('/') ? (
-                <Link href={c.action.href} className="contact-card-link">{c.action.label} →</Link>
+                <Link href={c.action.href} className="contact-card-link">{c.action.label}</Link>
               ) : (
-                <a href={c.action.href} target={c.action.href.startsWith('tel:') ? undefined : '_blank'} rel={c.action.href.startsWith('tel:') ? undefined : 'noreferrer'} className="contact-card-link">{c.action.label} →</a>
+                <a href={c.action.href} target={c.action.href.startsWith('tel:') ? undefined : '_blank'} rel={c.action.href.startsWith('tel:') ? undefined : 'noreferrer'} className="contact-card-link">{c.action.label}</a>
               )}
             </div>
           ))}
@@ -118,7 +119,7 @@ export default function ContactPage() {
             Hours: Open 24/7 for WhatsApp orders
           </p>
           <p>
-            <a href={mapsHref} target="_blank" rel="noreferrer">Get Directions on Google Maps →</a>
+            <a href={mapsHref} target="_blank" rel="noreferrer">Get Directions on Google Maps</a>
           </p>
         </div>
       </section>

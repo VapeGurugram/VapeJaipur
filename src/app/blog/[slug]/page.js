@@ -158,7 +158,7 @@ export default async function BlogPostPage({ params }) {
                     <Link href={`/vape-shop/${loc.slug}`}>Vape Shop {loc.name}</Link>
                   </li>
                 ))}
-                <li><Link href="/vape-shop">All Gurugram Areas →</Link></li>
+                <li><Link href="/vape-shop">All Gurugram Areas</Link></li>
               </ul>
             </div>
           )}
@@ -221,7 +221,7 @@ export default async function BlogPostPage({ params }) {
                   <span className="blog-card-meta">{p.readTime}</span>
                   <h3>{p.title}</h3>
                   <p>{p.excerpt}</p>
-                  <span className="blog-card-link">Read Guide →</span>
+                  <span className="blog-card-link">Read Guide</span>
                 </div>
               </Link>
             ))}

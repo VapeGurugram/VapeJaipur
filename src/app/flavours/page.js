@@ -2,6 +2,7 @@ import Link from 'next/link';
 import ProductCard from '../ProductCard';
 import { products } from '../../data/products';
 import { SITE, OG_IMAGE, abs, canonical, shareImages, waLink, toJsonLd } from '../../data/site';
+import { PinIcon } from '../Icons';
 
 export const metadata = {
   title: { absolute: 'Vape Flavours in Gurugram | Fruity, Ice, Dessert & Dual-Flavour Vapes' },
@@ -97,7 +98,7 @@ export default function FlavoursPage() {
             <span>/</span>
             <span className="current">Flavours</span>
           </nav>
-          <span className="ab-pill">📍 Gurugram &amp; Gurgaon</span>
+          <span className="ab-pill"><PinIcon />Gurugram &amp; Gurgaon</span>
           <h1 className="ab-title">
             Vape Flavours <span>in Gurugram</span>
           </h1>

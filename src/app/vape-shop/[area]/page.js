@@ -4,6 +4,7 @@ import ProductCard from '../../ProductCard';
 import { products } from '../../../data/products';
 import { locations, getLocation, locationKeywords } from '../../../data/locations';
 import { SITE, OG_IMAGE, abs, canonical, shareImages, waLink, toJsonLd } from '../../../data/site';
+import { PinIcon } from '../../Icons';
 
 // Only the areas listed in locations.js exist; anything else is a 404.
 export const dynamicParams = false;
@@ -149,7 +150,7 @@ export default async function AreaPage({ params }) {
             <span>/</span>
             <span className="current">{loc.name}</span>
           </nav>
-          <span className="ab-pill">📍 {loc.name}, Gurugram &bull; {loc.pincode}</span>
+          <span className="ab-pill"><PinIcon />{loc.name}, Gurugram &bull; {loc.pincode}</span>
           <h1 className="ab-title">
             Vape Shop in <span>{loc.name}</span>
           </h1>
@@ -264,7 +265,7 @@ export default async function AreaPage({ params }) {
             </li>
           ))}
           <li>
-            <Link href="/vape-shop">All Gurugram Areas →</Link>
+            <Link href="/vape-shop">All Gurugram Areas</Link>
           </li>
         </ul>
       </section>

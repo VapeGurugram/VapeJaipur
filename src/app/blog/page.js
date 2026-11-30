@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { posts, BLOG_CATEGORIES } from '../../data/blog';
 import { SITE, OG_IMAGE, abs, canonical, shareImages, waLink, toJsonLd } from '../../data/site';
+import { PinIcon } from '../Icons';
 
 export const metadata = {
   title: { absolute: 'Vape Blog Gurugram | Flavour Guides, Buying Tips & Brand Comparisons' },
@@ -55,7 +56,7 @@ export default function BlogIndexPage() {
             <span>/</span>
             <span className="current">Blog</span>
           </nav>
-          <span className="ab-pill">📍 Gurugram &amp; Gurgaon</span>
+          <span className="ab-pill"><PinIcon />Gurugram &amp; Gurgaon</span>
           <h1 className="ab-title">
             The Vape Shop <span>Gurugram Blog</span>
           </h1>
@@ -98,7 +99,7 @@ export default function BlogIndexPage() {
                 </span>
                 <h3>{post.title}</h3>
                 <p>{post.excerpt}</p>
-                <span className="blog-card-link">Read Guide →</span>
+                <span className="blog-card-link">Read Guide</span>
               </div>
             </Link>
           ))}

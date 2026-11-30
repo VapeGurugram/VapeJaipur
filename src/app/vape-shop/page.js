@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { locations, LOCATION_GROUPS } from '../../data/locations';
 import { SITE, OG_IMAGE, abs, canonical, shareImages, waLink, toJsonLd } from '../../data/site';
+import { PinIcon } from '../Icons';
 
 export const metadata = {
   title: { absolute: 'Vape Shop Near Me in Gurugram | All Vape Delivery Areas' },
@@ -50,7 +51,7 @@ export default function AreasPage() {
             <span>/</span>
             <span className="current">Delivery Areas</span>
           </nav>
-          <span className="ab-pill">📍 Gurugram, Haryana</span>
+          <span className="ab-pill"><PinIcon />Gurugram, Haryana</span>
           <h1 className="ab-title">
             Vape Delivery Across <span>Gurugram</span>
           </h1>
