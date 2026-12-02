@@ -5923,3 +5923,19 @@ html {
     white-space: nowrap;
     border: 0;
 }
+
+/* Phones: skip the expensive always-on effects (blurred animated glow, fixed background, big image shadow) so the first screen paints sooner. */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .jp-hero-smoke {
+        animation: none;
+        filter: none;
+    }
+
+    .jp-hero-slide-img {
+        filter: none;
+    }
+}

@@ -5,9 +5,13 @@ import Header from './Header';
 import { CartProvider } from './CartContext';
 import { SITE, abs, shareImages, toJsonLd } from '../data/site';
 import { locations } from '../data/locations';
+import { products } from '../data/products';
 import { landings } from '../data/landings';
 
 const FOOTER_AREAS = ['cyber-city', 'cyber-hub', 'golf-course-road', 'sohna-road', 'mg-road', 'dlf-phase-3', 'udyog-vihar', 'sector-29'];
+
+// Only what the header search box needs (keeps product descriptions out of the browser bundle).
+const SEARCH_PRODUCTS = products.map(({ slug, title, image, price, category }) => ({ slug, title, image, price, category }));
 
 const KEYWORDS = [
   "vape shop gurugram",
@@ -181,7 +185,7 @@ export default function RootLayout({ children }) {
             </a>
           </div>
 
-          <Header />
+          <Header products={SEARCH_PRODUCTS} />
 
           {children}
 

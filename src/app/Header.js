@@ -4,7 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
-import { products } from '../data/products';
+
 import { useCart } from './CartContext';
 import { BoltIcon, CloseIcon } from './Icons';
 
@@ -159,7 +159,8 @@ function NavigationLinks({ handleNavLinkClick }) {
   );
 }
 
-export default function Header() {
+// `products` is a trimmed list (slug, title, image, price, category) so product descriptions are not sent to the browser.
+export default function Header({ products = [] }) {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
