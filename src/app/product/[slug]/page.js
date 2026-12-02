@@ -1,9 +1,10 @@
 import { products } from '../../../data/products';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import ProductActions from '../../ProductActions';
 import ProductCard from '../../ProductCard';
-import { SITE, abs, canonical, shareImages, toJsonLd } from '../../../data/site';
+import { SITE, abs, canonical, categoryHref, shareImages, toJsonLd } from '../../../data/site';
 
 
 const CATEGORY_LABELS = {
@@ -19,6 +20,24 @@ function parseSpec(spec) {
   return m ? { key: m[1], value: m[2] } : { key: null, value: spec };
 }
 
+// Keeps the page title at or under ~60 characters so Google does not cut it off.
+// Adds the word "Vape" when the product name does not already say what it is ("Double Mango" -> "Double Mango Vape").
+function fitTitle(name) {
+  const label = /vape|kit|pod|coil|stick|cartridge/i.test(name) ? name : `${name} Vape`;
+  const options = [`${label} | Buy Online in Gurgaon`, `${label} | Vape Shop Gurugram`, `${label} Gurgaon`, name];
+  return options.find((t) => t.length <= 60) || name;
+}
+
+// Meta description with the price, so searches like "elf bar ep8000 price" match. Kept under ~155 characters.
+function fitDescription(product) {
+  const options = [
+    `${product.title} price in Gurgaon: ${product.price}. Original, fast delivery across Gurugram, COD & UPI. Order on WhatsApp.`,
+    `${product.title} price in Gurgaon: ${product.price}. Original, fast delivery, COD & UPI. Order on WhatsApp.`,
+    `${product.title}: ${product.price}. Original, fast delivery in Gurgaon. Order on WhatsApp.`,
+  ];
+  return options.find((d) => d.length <= 155) || options[options.length - 1];
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = products.find(p => p.slug === slug);
@@ -29,14 +48,10 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  // Extracting plain text from the description for the meta description
-  // If the product doesn't have a specific description, use a generic one
-  const cleanDescription = product.description
-    ? product.description.substring(0, 150) + "..."
-    : `Buy ${product.title} online in Gurugram. Fast delivery, premium quality, and 100% authentic products. Order now on Vape Shop Gurugram.`;
+  const cleanDescription = fitDescription(product);
 
   return {
-    title: `${product.title} | Buy Online in Gurugram`,
+    title: { absolute: fitTitle(product.title) },
     description: cleanDescription,
     keywords: `${product.title}, buy ${product.title} gurugram, ${product.title} gurgaon, ${product.category} gurugram, vape shop gurugram, vape store cyber city, vape shop cyber hub`,
     alternates: canonical(`/product/${product.slug}`),
@@ -121,7 +136,7 @@ export default async function ProductPage({ params }) {
           <span>/</span>
           <Link href="/shop">Shop</Link>
           <span>/</span>
-          <Link href={`/shop?category=${encodeURIComponent(product.category)}`}>{categoryLabel}</Link>
+          <Link href={categoryHref(product.category)}>{categoryLabel}</Link>
           <span>/</span>
           <span className="current">{product.title}</span>
         </nav>
@@ -131,13 +146,13 @@ export default async function ProductPage({ params }) {
           <div className="pd-media">
             <div className="pd-media-card">
               <span className="pd-media-stock"><i></i>In Stock</span>
-              <img src={imageSrc} alt={product.title} />
+              <Image src={imageSrc} alt={product.title} width={800} height={800} sizes="(max-width: 900px) 100vw, 50vw" priority />
             </div>
           </div>
 
           {/* Right: details */}
           <div className="pd-info">
-            <Link href={`/shop?category=${encodeURIComponent(product.category)}`} className="pd-cat">{categoryLabel}</Link>
+            <Link href={categoryHref(product.category)} className="pd-cat">{categoryLabel}</Link>
             <h1 className="pd-title">{product.title}</h1>
 
             {quickFacts.length > 0 && (

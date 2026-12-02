@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 
 const AUTOPLAY_MS = 4500;
 
@@ -32,12 +33,15 @@ export default function HeroImageSlider({ images }) {
     >
       <div className="jp-hero-slides">
         {images.map((img, i) => (
-          <img
+          <Image
             key={img.src}
             src={img.src}
             alt={img.alt}
+            width={1200}
+            height={900}
+            sizes="(max-width: 900px) 100vw, 50vw"
             className={`jp-hero-slide-img ${i === index ? 'is-active' : ''}`}
-            loading={i === 0 ? 'eager' : 'lazy'}
+            priority={i === 0}
             aria-hidden={i !== index}
           />
         ))}

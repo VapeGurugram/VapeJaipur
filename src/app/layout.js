@@ -1,9 +1,11 @@
 import "./globals.css";
 import Link from 'next/link';
+import Image from 'next/image';
 import Header from './Header';
 import { CartProvider } from './CartContext';
 import { SITE, abs, shareImages, toJsonLd } from '../data/site';
 import { locations } from '../data/locations';
+import { landings } from '../data/landings';
 
 const FOOTER_AREAS = ['cyber-city', 'cyber-hub', 'golf-course-road', 'sohna-road', 'mg-road', 'dlf-phase-3', 'udyog-vihar', 'sector-29'];
 
@@ -44,16 +46,30 @@ const KEYWORDS = [
   "ice vape flavours gurugram",
   "dessert vape flavours gurugram",
   "vape shop near me open now",
+  "vape shop gurgaon near me",
+  "vape shop gurgaon online",
+  "best vape shop gurgaon online",
+  "best vape shop gurgaon",
+  "online vape delivery gurgaon",
+  "vape delivery gurgaon",
+  "vape in gurgaon",
+  "vape store near me",
+  "disposable vape store gurgaon",
+  "iqos terea gurgaon",
+  "vape online delivery",
+  "vape delivery faridabad",
+  "vape delivery noida",
+  "vape shop delhi ncr",
   ...locations.map((l) => `vape shop ${l.name.toLowerCase()}`),
 ];
 
 export const metadata = {
   ...(SITE.url ? { metadataBase: new URL(SITE.url) } : {}),
   title: {
-    default: "Vape Shop Gurugram - 30-40 Min Express Vape Delivery Original Gurugram",
+    default: "Vape Shop Gurgaon & Gurugram | 30-40 Min Vape Delivery",
     template: "%s | Vape Shop Gurugram"
   },
-  description: "Buy 100% authentic disposable vapes, Elf Bar, AAOK, IGET, VOOPOO vape kits & more in Gurugram (Gurgaon). 30-40 min express delivery to Cyber City, Cyber Hub, Golf Course Road, Sohna Road & all sectors. Cash on delivery & 24/7 WhatsApp support.",
+  description: "Best vape shop in Gurgaon (Gurugram): online vape delivery in 30-40 min. Original Elf Bar, AAOK, IGET, VOOPOO & TEREA. COD, UPI, 24/7 WhatsApp.",
   keywords: [...new Set(KEYWORDS)],
   authors: [{ name: SITE.name }],
   creator: SITE.name,
@@ -73,7 +89,7 @@ export const metadata = {
     type: "website",
     locale: "en_IN",
     siteName: SITE.name,
-    title: "Vape Shop Gurugram - 30-40 Min Express Vape Delivery Original Gurugram",
+    title: "Vape Shop Gurgaon & Gurugram | 30-40 Min Vape Delivery",
     description: "Buy 100% authentic disposable vapes, Elf Bar, AAOK, IGET & VOOPOO vape kits in Gurugram. 30-40 min express delivery across Cyber City, Golf Course Road, Sohna Road & all sectors. Cash on delivery available.",
     images: shareImages([
       {
@@ -86,7 +102,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vape Shop Gurugram - 30-40 Min Express Vape Delivery Original Gurugram",
+    title: "Vape Shop Gurgaon & Gurugram | 30-40 Min Vape Delivery",
     description: "Buy 100% authentic disposable vapes, Elf Bar, AAOK, IGET & VOOPOO vape kits in Gurugram. Express delivery across all sectors.",
     images: shareImages(["/assets/og-logo.jpg"]),
   },
@@ -173,7 +189,7 @@ export default function RootLayout({ children }) {
             <div className="container footer-grid">
               <div className="footer-col brand-col">
                 <div className="footer-brand-title">
-                  <img src="/assets/logo.png" alt="Vape Shop Gurugram Logo" className="footer-brand-logo" />
+                  <Image src="/assets/logo.webp" alt="Vape Shop Gurugram Logo" className="footer-brand-logo" width={600} height={200} />
                 </div>
                 <p className="footer-brand-desc">
                   #1 trusted vape store in Gurugram (Gurgaon). Premium disposable vapes, vape kits & pods with fast express delivery to Cyber City, Cyber Hub, Golf Course Road, Sohna Road and every sector.
@@ -229,6 +245,13 @@ export default function RootLayout({ children }) {
                   ) : null;
                 })}
                 <Link href="/vape-shop">All Gurugram Areas</Link>
+              </div>
+
+              <div className="footer-col">
+                <h4>Popular Searches</h4>
+                {landings.map((l) => (
+                  <Link key={l.slug} href={`/${l.slug}`}>{l.h1} {l.h1Span}</Link>
+                ))}
               </div>
             </div>
 

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { posts, BLOG_CATEGORIES } from '../../data/blog';
 import { SITE, OG_IMAGE, abs, canonical, shareImages, waLink, toJsonLd } from '../../data/site';
 import { PinIcon } from '../Icons';
@@ -89,7 +90,7 @@ export default function BlogIndexPage() {
           {sorted.map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} className="blog-card">
               <div className="blog-card-img">
-                <img src={post.heroImage} alt={post.heroImageAlt} loading="lazy" />
+                <Image src={post.heroImage} alt={post.heroImageAlt} width={1200} height={750} sizes="(max-width: 768px) 100vw, 33vw" />
                 <span className="blog-card-cat">{post.category}</span>
               </div>
               <div className="blog-card-body">

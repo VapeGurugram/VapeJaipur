@@ -1852,6 +1852,7 @@ img {
     box-shadow: 0 10px 25px rgba(0,0,0,0.3);
 }
 
+.shop-sidebar h2,
 .shop-sidebar h3 {
     font-family: var(--font-heading);
     font-size: 1.15rem;
@@ -2072,6 +2073,7 @@ img {
         border-radius: 14px;
     }
 
+    .shop-sidebar h2,
     .shop-sidebar h3,
     .shop-sidebar .checkbox-box {
         display: none;
@@ -3799,6 +3801,7 @@ img {
     border: 1px solid rgba(177, 59, 242, 0.45);
 }
 
+.shop-empty h2,
 .shop-empty h3 {
     color: #ffffff;
     font-size: 1.4rem;
@@ -5120,10 +5123,10 @@ img {
     }
 }
 
-/* ================= Footer: 4 columns (adds Delivery Areas) ================= */
+/* ================= Footer: 5 columns (adds Delivery Areas + Popular Searches) ================= */
 @media (min-width: 1025px) {
     .footer-grid {
-        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr 1.1fr;
         gap: 40px;
     }
 }
@@ -5906,4 +5909,17 @@ html {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+/* Text for screen readers and search engines that is not shown visually. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }

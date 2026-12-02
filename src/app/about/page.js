@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { canonical } from '../../data/site';
 
 export const metadata = {
@@ -73,7 +74,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="ab-hero-visual">
-            <img src="/assets/hero-products.webp" alt="Elf Bar, VOOPOO Drag and Argus vapes available at Vape Shop Gurugram" />
+            <Image src="/assets/hero-products.webp" alt="Elf Bar, VOOPOO Drag and Argus vapes available at Vape Shop Gurugram" width={1100} height={866} sizes="(max-width: 900px) 100vw, 50vw" priority />
           </div>
         </div>
       </section>
@@ -92,8 +93,8 @@ export default function AboutPage() {
       {/* Story */}
       <section className="ab-container ab-story">
         <div className="ab-story-media" aria-hidden="true">
-          <img src="/assets/products/aaok-90000-cheese-cake.jpeg" alt="" className="ab-story-img ab-story-img-1" />
-          <img src="/assets/products/elf-bar-ice-king-pro-watermelon-ice.jpeg" alt="" className="ab-story-img ab-story-img-2" />
+          <Image src="/assets/products/aaok-90000-cheese-cake.webp" alt="" width={600} height={600} sizes="(max-width: 900px) 60vw, 30vw" className="ab-story-img ab-story-img-1" />
+          <Image src="/assets/products/elf-bar-ice-king-pro-watermelon-ice.webp" alt="" width={600} height={600} sizes="(max-width: 900px) 60vw, 30vw" className="ab-story-img ab-story-img-2" />
         </div>
         <div className="ab-story-text">
           <span className="ab-kicker">Our Story</span>
@@ -154,7 +155,7 @@ export default function AboutPage() {
           {brands.map((b) => (
             <Link key={b.title} href={b.href} className="ab-brand">
               <div className="ab-brand-img">
-                <img src={`/assets/products/${b.img}.jpeg`} alt={b.title} loading="lazy" />
+                <Image src={`/assets/products/${b.img}.webp`} alt={b.title} width={600} height={600} sizes="(max-width: 768px) 50vw, 25vw" />
               </div>
               <div className="ab-brand-body">
                 <h3>{b.title}</h3>

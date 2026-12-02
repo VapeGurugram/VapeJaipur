@@ -1,7 +1,8 @@
 import { products } from '../data/products';
 import { locations } from '../data/locations';
+import { landings } from '../data/landings';
 import { posts } from '../data/blog';
-import { SITE } from '../data/site';
+import { SITE, categoryHref } from '../data/site';
 
 export default function sitemap() {
   const baseUrl = SITE.url;
@@ -39,6 +40,22 @@ export default function sitemap() {
     priority: 0.8,
   }));
 
+  // Keyword landing pages (vape shop gurgaon, online vape delivery, faridabad, noida, delhi ncr...)
+  const landingRoutes = landings.map((l) => ({
+    url: `${baseUrl}/${l.slug}`,
+    lastModified: now,
+    changeFrequency: 'weekly',
+    priority: 0.9,
+  }));
+
+  // Category pages (/shop?category=...) have their own canonical URL, so list them.
+  const categoryRoutes = [...new Set(products.map((p) => p.category))].map((c) => ({
+    url: `${baseUrl}${categoryHref(c)}`,
+    lastModified: now,
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  }));
+
   const productRoutes = products.map((product) => ({
     url: `${baseUrl}/product/${product.slug}`,
     lastModified: now,
@@ -46,5 +63,5 @@ export default function sitemap() {
     priority: 0.9,
   }));
 
-  return [...routes, ...locationRoutes, ...productRoutes, ...blogRoutes];
+  return [...routes, ...categoryRoutes, ...landingRoutes, ...locationRoutes, ...productRoutes, ...blogRoutes];
 }

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { products } from '../../data/products';
 import ProductCard from '../ProductCard';
-import { canonical } from '../../data/site';
+import { canonical, categoryHref } from '../../data/site';
 
 
 const categories = [
@@ -22,25 +22,26 @@ const sortOptions = [
 export async function generateMetadata({ searchParams }) {
   const params = await searchParams;
   const category = params.category;
+  const cat = categories.find((c) => c.param === category);
 
-  if (category) {
+  if (category && cat) {
     return {
-      title: { absolute: `${category} in Gurugram | Buy Online | Vape Shop Gurugram` },
-      description: `Buy premium ${category} vapes and accessories in Gurugram (Gurgaon). Fast delivery to Cyber City, Golf Course Road, Sohna Road & all sectors. 100% authentic products.`,
+      title: { absolute: `${cat.label} in Gurugram | Buy Online` },
+      description: `${cat.blurb} Fast delivery in Gurugram (Gurgaon), COD and UPI. Order on WhatsApp.`,
       keywords: [
-        `${category.toLowerCase()} gurugram`,
-        `${category.toLowerCase()} gurgaon`,
-        `buy ${category.toLowerCase()} online gurugram`,
+        `${cat.label.toLowerCase()} gurugram`,
+        `${cat.label.toLowerCase()} gurgaon`,
+        `buy ${cat.label.toLowerCase()} online gurugram`,
         'vape shop gurugram',
         'vape shop gurgaon',
       ],
-      alternates: canonical(`/shop?category=${encodeURIComponent(category)}`),
+      alternates: canonical(categoryHref(category)),
     };
   }
 
   return {
-    title: { absolute: "Shop All Vapes in Gurugram | Disposable Vapes & Pods | Vape Shop Gurugram" },
-    description: "Browse our complete collection of disposable vapes, vape kits, pods and coils in Gurugram (Gurgaon). Shop top brands like Elf Bar, AAOK, IGET and VOOPOO with fast delivery across the city.",
+    title: { absolute: "Shop All Vapes in Gurugram | Disposable Vapes & Pods" },
+    description: "Shop disposable vapes, vape kits, pods and coils in Gurugram (Gurgaon). Elf Bar, AAOK, IGET and VOOPOO with fast delivery, COD and UPI.",
     keywords: [
       'shop vapes online gurugram',
       'buy vape online gurgaon',
@@ -152,7 +153,7 @@ export default async function ShopPage({ searchParams }) {
         <div className="shop-container">
           {/* Sidebar */}
           <aside className="shop-sidebar">
-            <h3>Categories</h3>
+            <h2>Categories</h2>
             <ul className="shop-category-list">
               {categories.map(cat => {
                 const isActive = activeCategory === cat.param || (!activeCategory && !cat.param);
@@ -160,7 +161,7 @@ export default async function ShopPage({ searchParams }) {
                 return (
                   <li key={cat.name}>
                     <Link
-                      href={cat.param ? `/shop?category=${encodeURIComponent(cat.param)}` : '/shop'}
+                      href={cat.param ? categoryHref(cat.param) : '/shop'}
                       className={`category-checkbox-item ${isActive ? 'active' : ''}`}
                     >
                       <div className={`checkbox-box ${isActive ? 'checked' : ''}`}>
@@ -182,11 +183,14 @@ export default async function ShopPage({ searchParams }) {
           {/* Product Grid */}
           <section className="shop-products-area">
             {filteredProducts.length > 0 ? (
-              <div className="shop-product-grid">
-                {filteredProducts.map((product) => (
-                  <ProductCard key={product.slug} product={product} />
-                ))}
-              </div>
+              <>
+                <h2 className="sr-only">{activeMeta.label} products</h2>
+                <div className="shop-product-grid">
+                  {filteredProducts.map((product) => (
+                    <ProductCard key={product.slug} product={product} />
+                  ))}
+                </div>
+              </>
             ) : (
               <div className="shop-empty">
                 <div className="shop-empty-icon">
@@ -195,7 +199,7 @@ export default async function ShopPage({ searchParams }) {
                     <path d="m21 21-4.3-4.3" />
                   </svg>
                 </div>
-                <h3>No products found</h3>
+                <h2>No products found</h2>
                 <p>We could not find anything{searchQuery ? ` for "${searchQuery}"` : ' in this category'}. Try another search or browse the full catalog.</p>
                 <Link href="/shop" className="jp-hero-btn">VIEW ALL PRODUCTS</Link>
               </div>

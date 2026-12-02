@@ -2,18 +2,47 @@ import { Fragment } from 'react';
 import fs from 'fs';
 import path from 'path';
 import Link from 'next/link';
+import Image from 'next/image';
 import HeroImageSlider from './HeroImageSlider';
 import ProductCard from './ProductCard';
 import { BoltIcon, CartIcon, CashIcon, DiamondIcon, GemIcon, PinIcon, RocketIcon, TruckIcon } from './Icons';
 import { products } from '../data/products';
 import { locations } from '../data/locations';
-import { canonical } from '../data/site';
+import { landings } from '../data/landings';
+import { canonical, toJsonLd } from '../data/site';
 
 export const metadata = {
-  title: "Vape Shop Gurugram - 30-40 Min Express Vape Delivery Original Gurugram",
-  description: "Vape Shop Gurugram (Gurgaon) – original disposable vapes, vape kits and pods with 30-40 min express delivery to Cyber City, Cyber Hub, Golf Course Road, Sohna Road, MG Road and every sector. Elf Bar, AAOK, IGET, VOOPOO & Terea.",
+  title: "Vape Shop Gurgaon & Gurugram | 30-40 Min Vape Delivery",
+  description: "Best vape shop in Gurgaon (Gurugram): online vape delivery in 30-40 min. Original Elf Bar, AAOK, IGET, VOOPOO & TEREA. COD, UPI, 24/7 WhatsApp.",
   alternates: canonical('/'),
 };
+
+const HOME_FAQS = [
+  {
+    q: 'Where to buy vape in Gurgaon?',
+    a: 'You can buy original vapes in Gurgaon from Vape Shop Gurugram. Browse the shop, tap "Buy on WhatsApp" and send your address. We deliver vapes, pods and vape kits to your home or office across Gurugram, with cash on delivery and UPI.',
+  },
+  {
+    q: 'Is there a vape shop near me in Gurgaon?',
+    a: 'Yes. Vape Shop Gurugram delivers to every area of Gurgaon (Gurugram), including Cyber City, Golf Course Road, Sohna Road and MG Road. Message us on WhatsApp with your location and we confirm the delivery time, usually 30-40 minutes.',
+  },
+  {
+    q: 'Do you offer online vape delivery in Gurgaon?',
+    a: 'Yes. Choose a product, tap "Buy on WhatsApp" and send your address. We confirm stock, price and delivery time, then deliver to your home, office or PG. Cash on delivery and UPI are available.',
+  },
+  {
+    q: 'Which is the best vape shop in Gurgaon?',
+    a: 'Look for original products, clear prices, discreet delivery and quick answers on WhatsApp. We sell only genuine Elf Bar, AAOK, IGET, VOOPOO and Uwell products, and most devices carry an original QR code you can verify.',
+  },
+  {
+    q: 'Do you deliver vapes to Faridabad, Noida or Delhi NCR?',
+    a: 'We are based in Gurugram and also take orders from Faridabad, Noida and other parts of Delhi NCR on WhatsApp. Send your location and we confirm whether we can deliver and how long it will take.',
+  },
+  {
+    q: 'Where can I buy IQOS TEREA in Gurgaon?',
+    a: 'We stock TEREA heated tobacco sticks for IQOS ILUMA devices. Message us on WhatsApp for the variants available today and get delivery across Gurgaon.',
+  },
+];
 
 const MARQUEE_TOP = [
   { text: 'DISPOSABLE VAPES', Icon: CartIcon },
@@ -64,8 +93,20 @@ export default function Home() {
     </div>
   );
 
+  const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: HOME_FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqLd) }} />
+
       {/* Hero Section */}
       <section className="jp-hero">
         <div className="jp-hero-smoke" aria-hidden="true"></div>
@@ -73,6 +114,7 @@ export default function Home() {
           <div className="jp-hero-text">
             <p className="jp-hero-kicker">Explore the Latest in</p>
             <h1 className="jp-hero-title">
+              <span className="sr-only">Vape Shop Gurgaon (Gurugram) – Online Vape Delivery. </span>
               <span className="jp-hero-title-1">VAPING</span>
               <span className="jp-hero-title-2">ESSENTIALS</span>
             </h1>
@@ -127,31 +169,31 @@ export default function Home() {
           </div>
           <div className="product-grid">
             <Link href="/shop?category=ELF+BAR+VAPE" className="collection-card">
-              <img src="/assets/products/elf-bar-ice-king-pro-watermelon-ice.jpeg" alt="Elf Bar Collection" />
+              <Image src="/assets/products/elf-bar-ice-king-pro-watermelon-ice.webp" alt="Elf Bar Collection" width={600} height={600} sizes="(max-width: 768px) 50vw, 20vw" />
               <div className="collection-overlay">
                 <h3>Elf Bar</h3>
               </div>
             </Link>
             <Link href="/shop?category=AAOK+VAPE" className="collection-card">
-              <img src="/assets/products/aaok-90000-blue-razz-ice.jpeg" alt="AAOK Collection" />
+              <Image src="/assets/products/aaok-90000-blue-razz-ice.webp" alt="AAOK Collection" width={600} height={600} sizes="(max-width: 768px) 50vw, 20vw" />
               <div className="collection-overlay">
                 <h3>AAOK</h3>
               </div>
             </Link>
             <Link href="/shop?category=IGET+VAPE" className="collection-card">
-              <img src="/assets/products/iget-move-b50000-grape-ice-and-blackcurrant.jpeg" alt="IGET Vape Collection" />
+              <Image src="/assets/products/iget-move-b50000-grape-ice-and-blackcurrant.webp" alt="IGET Vape Collection" width={600} height={600} sizes="(max-width: 768px) 50vw, 20vw" />
               <div className="collection-overlay">
                 <h3>IGET Vape</h3>
               </div>
             </Link>
             <Link href="/shop?category=VAPE+KITS" className="collection-card">
-              <img src="/assets/products/voopoo-drag-5-premium-vape-kit.jpeg" alt="Vape Kits Collection" />
+              <Image src="/assets/products/voopoo-drag-5-premium-vape-kit.webp" alt="Vape Kits Collection" width={600} height={600} sizes="(max-width: 768px) 50vw, 20vw" />
               <div className="collection-overlay">
                 <h3>Vape Kits</h3>
               </div>
             </Link>
             <Link href="/shop?category=TEREA" className="collection-card">
-              <img src="/assets/products/terea-heated-tobacco-sticks.jpeg" alt="Terea Collection" />
+              <Image src="/assets/products/terea-heated-tobacco-sticks.webp" alt="Terea Collection" width={600} height={600} sizes="(max-width: 768px) 50vw, 20vw" />
               <div className="collection-overlay">
                 <h3>Terea</h3>
               </div>
@@ -290,6 +332,37 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+
+            <div className="section-header-wrap" style={{ marginTop: '40px' }}>
+              <span className="section-badge-pill">GURGAON &amp; DELHI NCR</span>
+              <h2 className="info-heading">Vape Shop Gurgaon – Online Vape Delivery in Gurgaon &amp; Delhi NCR</h2>
+            </div>
+            <p className="info-text">
+              Searching for a <strong>vape shop in Gurgaon</strong> or a <strong>vape store near me</strong>? Gurgaon and Gurugram are the same city, and we serve all of it. As an online vape shop in Gurgaon, we offer <strong>online vape delivery in Gurgaon</strong> in 30-40 minutes: pick your vape, message us on WhatsApp and we bring it to your door. Our <Link href="/vape-shop-gurgaon">vape shop Gurgaon page</Link> and <Link href="/online-vape-delivery-gurgaon">online vape delivery Gurgaon page</Link> explain how it works.
+            </p>
+            <p className="info-text">
+              Looking for <strong>IQOS TEREA in Gurgaon</strong>? We stock <Link href="/iqos-terea-gurgaon">TEREA sticks for IQOS ILUMA</Link>. Outside Gurgaon, we take WhatsApp orders for <Link href="/vape-delivery-faridabad">vape delivery in Faridabad</Link>, <Link href="/vape-delivery-noida">vape delivery in Noida</Link> and the rest of <Link href="/vape-shop-delhi-ncr">Delhi NCR</Link>, and confirm delivery for your address before dispatch.
+            </p>
+            <ul className="loc-area-links home-areas">
+              {landings.map((l) => (
+                <li key={l.slug}>
+                  <Link href={`/${l.slug}`}>{l.h1} {l.h1Span}</Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="section-header-wrap" style={{ marginTop: '40px' }}>
+              <span className="section-badge-pill">FAQ</span>
+              <h3 className="info-heading-sub">Vape Shop Gurgaon: Common Questions</h3>
+            </div>
+            <div className="pd-policies loc-faq">
+              {HOME_FAQS.map((f) => (
+                <details key={f.q} className="pd-policy">
+                  <summary>{f.q} <span aria-hidden="true">+</span></summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>

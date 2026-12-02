@@ -39,5 +39,8 @@ export const OG_IMAGE = { url: '/assets/og-logo.jpg', width: 1200, height: 630, 
 // Serialise JSON-LD safely for a <script> tag (escapes "<" so content can't close the tag).
 export const toJsonLd = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 
+// One spelling for category URLs (spaces as +), so links, canonicals and the sitemap all match.
+export const categoryHref = (category) => `/shop?category=${encodeURIComponent(category).replace(/%20/g, '+')}`;
+
 export const waLink = (text) =>
   text ? `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}` : `https://wa.me/${SITE.whatsapp}`;

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { products } from '../data/products';
 import { useCart } from './CartContext';
@@ -212,7 +213,7 @@ export default function Header() {
           
           <div className="logo">
             <Link href="/" onClick={handleNavLinkClick}>
-              <img src="/assets/logo.png" alt="Vape Shop Gurugram Logo" />
+              <Image src="/assets/logo.webp" alt="Vape Shop Gurugram Logo" width={600} height={200} priority />
             </Link>
           </div>
           
@@ -316,7 +317,7 @@ export default function Header() {
                       className="search-result-item"
                       onClick={() => setIsSearchOpen(false)}
                     >
-                      <img src={product.image.startsWith('/') ? product.image : '/' + product.image} alt={product.title} className="search-item-img" />
+                      <img src={product.image.startsWith('/') ? product.image : '/' + product.image} alt={product.title} className="search-item-img" width={45} height={45} loading="lazy" />
                       <div className="search-item-info">
                         <span className="search-item-title">{product.title}</span>
                         <span className="search-item-price">{product.price}</span>
@@ -358,7 +359,7 @@ export default function Header() {
                 <div className="cart-items-list">
                   {cart.map(item => (
                     <div key={item.slug} className="cart-item-card">
-                      <img src={item.image.startsWith('/') ? item.image : '/' + item.image} alt={item.title} className="cart-item-image" />
+                      <img src={item.image.startsWith('/') ? item.image : '/' + item.image} alt={item.title} className="cart-item-image" width={55} height={55} loading="lazy" />
                       <div className="cart-item-details">
                         <h4 className="cart-item-title">{item.title}</h4>
                         <span className="cart-item-price">{item.price}</span>

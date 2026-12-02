@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { posts, getPost, relatedPosts, postKeywords } from '../../../data/blog';
 import { products } from '../../../data/products';
@@ -57,7 +58,7 @@ function renderBlock(block, i) {
     case 'image':
       return (
         <figure key={i} className="blog-inline-figure">
-          <img src={block.src} alt={block.alt} loading="lazy" />
+          <Image src={block.src} alt={block.alt} width={600} height={600} sizes="420px" />
           {block.caption && <figcaption>{block.caption}</figcaption>}
         </figure>
       );
@@ -144,7 +145,7 @@ export default async function BlogPostPage({ params }) {
 
       <div className="ab-container ab-section blog-post-layout">
         <article className="pd-panel blog-post-body">
-          <img src={post.heroImage} alt={post.heroImageAlt} className="blog-post-hero-img" loading="lazy" />
+          <Image src={post.heroImage} alt={post.heroImageAlt} className="blog-post-hero-img" width={1200} height={675} sizes="(max-width: 900px) 100vw, 900px" priority />
           {post.body.map(renderBlock)}
         </article>
 
@@ -214,7 +215,7 @@ export default async function BlogPostPage({ params }) {
             {related.map((p) => (
               <Link key={p.slug} href={`/blog/${p.slug}`} className="blog-card">
                 <div className="blog-card-img">
-                  <img src={p.heroImage} alt={p.heroImageAlt} loading="lazy" />
+                  <Image src={p.heroImage} alt={p.heroImageAlt} width={1200} height={750} sizes="(max-width: 768px) 100vw, 33vw" />
                   <span className="blog-card-cat">{p.category}</span>
                 </div>
                 <div className="blog-card-body">
