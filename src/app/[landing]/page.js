@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import ProductCard from '../ProductCard';
 import { products } from '../../data/products';
 import { landings, getLanding } from '../../data/landings';
-import { SITE, OG_IMAGE, abs, canonical, categoryHref, shareImages, waLink, toJsonLd } from '../../data/site';
+import { SITE, SEO_INDEXABLE, OG_IMAGE, abs, canonical, categoryHref, shareImages, waLink, toJsonLd } from '../../data/site';
 import { PinIcon } from '../Icons';
 
 // Only the slugs listed in data/landings.js exist; anything else is a 404.
@@ -22,7 +22,6 @@ export async function generateMetadata({ params }) {
   return {
     title: { absolute: page.metaTitle },
     description: page.description,
-    keywords: page.keywords,
     alternates: canonical(url),
     // openGraph/twitter replace the layout's values, so repeat the shared fields here.
     openGraph: {
@@ -95,8 +94,8 @@ export default async function LandingPage({ params }) {
 
   return (
     <main className="ab-page loc-page">
-      {SITE.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbLd) }} />}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqLd) }} />
+      {SEO_INDEXABLE && SITE.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbLd) }} />}
+      {SEO_INDEXABLE && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqLd) }} />}
 
       {/* Hero */}
       <section className="ab-hero loc-hero">

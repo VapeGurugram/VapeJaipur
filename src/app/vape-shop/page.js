@@ -1,19 +1,12 @@
 import Link from 'next/link';
 import { locations, LOCATION_GROUPS } from '../../data/locations';
-import { SITE, OG_IMAGE, abs, canonical, shareImages, waLink, toJsonLd } from '../../data/site';
+import { SITE, SEO_INDEXABLE, OG_IMAGE, abs, canonical, shareImages, waLink, toJsonLd } from '../../data/site';
 import { PinIcon } from '../Icons';
 
 export const metadata = {
   title: { absolute: 'Vape Shop Near Me in Gurugram | All Vape Delivery Areas' },
   description:
     'Vape delivery across Gurugram (Gurgaon): Cyber City, Cyber Hub, Golf Course Road, Sohna Road, MG Road, DLF Phase 1-5, Udyog Vihar, Sector 29, South City, New Gurugram, Dwarka Expressway and more.',
-  keywords: [
-    'vape shop near me gurugram',
-    'vape shop gurugram',
-    'vape shop gurgaon',
-    'vape delivery gurugram',
-    ...locations.map((l) => `vape shop ${l.name.toLowerCase()}`),
-  ],
   alternates: canonical('/vape-shop'),
   openGraph: {
     type: 'website',
@@ -41,7 +34,7 @@ export default function AreasPage() {
 
   return (
     <main className="ab-page loc-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(itemListLd) }} />
+      {SEO_INDEXABLE && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(itemListLd) }} />}
 
       <section className="ab-hero loc-hero">
         <div className="ab-hero-glow" aria-hidden="true"></div>

@@ -1,12 +1,11 @@
 import Link from 'next/link';
-import { SITE, canonical, waLink } from '../../data/site';
+import { SITE, SEO_ROBOTS, canonical, waLink } from '../../data/site';
 
 export const metadata = {
   title: { absolute: 'Privacy Policy | Vape Shop Gurugram' },
   description: 'How Vape Shop Gurugram collects, uses and protects your information when you order on WhatsApp or browse our website.',
-  keywords: ['vape shop gurugram privacy policy', 'vape shop gurgaon privacy'],
   alternates: canonical('/privacy-policy'),
-  robots: { index: true, follow: true },
+  robots: SEO_ROBOTS,
 };
 
 export default function PrivacyPolicyPage() {

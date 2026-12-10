@@ -1,12 +1,11 @@
 import Link from 'next/link';
-import { SITE, canonical, waLink } from '../../data/site';
+import { SITE, SEO_ROBOTS, canonical, waLink } from '../../data/site';
 
 export const metadata = {
   title: { absolute: 'Shipping & Delivery Policy | Vape Shop Gurugram' },
   description: 'Delivery areas, timelines and packaging details for Vape Shop Gurugram — 30-40 minute express delivery across Gurugram (Gurgaon).',
-  keywords: ['vape shop gurugram delivery policy', 'vape delivery time gurugram', 'vape shipping gurgaon'],
   alternates: canonical('/shipping-policy'),
-  robots: { index: true, follow: true },
+  robots: SEO_ROBOTS,
 };
 
 export default function ShippingPolicyPage() {

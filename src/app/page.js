@@ -9,7 +9,7 @@ import { BoltIcon, CartIcon, CashIcon, DiamondIcon, GemIcon, PinIcon, RocketIcon
 import { products } from '../data/products';
 import { locations } from '../data/locations';
 import { landings } from '../data/landings';
-import { canonical, toJsonLd } from '../data/site';
+import { SEO_INDEXABLE, canonical, toJsonLd } from '../data/site';
 
 export const metadata = {
   title: "Vape Shop Gurgaon & Gurugram | 30-40 Min Vape Delivery",
@@ -105,7 +105,7 @@ export default function Home() {
 
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqLd) }} />
+      {SEO_INDEXABLE && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqLd) }} />}
 
       {/* Hero Section */}
       <section className="jp-hero">

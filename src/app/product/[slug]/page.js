@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ProductActions from '../../ProductActions';
 import ProductCard from '../../ProductCard';
-import { SITE, abs, canonical, categoryHref, shareImages, toJsonLd } from '../../../data/site';
+import { SITE, SEO_INDEXABLE, abs, canonical, categoryHref, shareImages, toJsonLd } from '../../../data/site';
 
 
 const CATEGORY_LABELS = {
@@ -53,7 +53,6 @@ export async function generateMetadata({ params }) {
   return {
     title: { absolute: fitTitle(product.title) },
     description: cleanDescription,
-    keywords: `${product.title}, buy ${product.title} gurugram, ${product.title} gurgaon, ${product.category} gurugram, vape shop gurugram, vape store cyber city, vape shop cyber hub`,
     alternates: canonical(`/product/${product.slug}`),
     openGraph: {
       title: `${product.title} | Vape Shop Gurugram`,
@@ -126,10 +125,12 @@ export default async function ProductPage({ params }) {
 
   return (
     <main className="pd-page">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: toJsonLd(productJsonLd) }}
-      />
+      {SEO_INDEXABLE && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: toJsonLd(productJsonLd) }}
+        />
+      )}
       <div className="pd-container">
         <nav className="pd-breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>

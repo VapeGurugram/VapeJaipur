@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Header from './Header';
 import { CartProvider } from './CartContext';
-import { SITE, abs, shareImages, toJsonLd } from '../data/site';
+import { SITE, SEO_INDEXABLE, SEO_ROBOTS, abs, shareImages, toJsonLd } from '../data/site';
 import { locations } from '../data/locations';
 import { products } from '../data/products';
 import { landings } from '../data/landings';
@@ -13,88 +13,23 @@ const FOOTER_AREAS = ['cyber-city', 'cyber-hub', 'golf-course-road', 'sohna-road
 // Only what the header search box needs (keeps product descriptions out of the browser bundle).
 const SEARCH_PRODUCTS = products.map(({ slug, title, image, price, category }) => ({ slug, title, image, price, category }));
 
-const KEYWORDS = [
-  "vape shop gurugram",
-  "vape shop gurgaon",
-  "vape store gurugram",
-  "vape shop near me gurugram",
-  "buy vapes online gurugram",
-  "disposable vapes gurugram",
-  "elf bar gurugram",
-  "elf bar gurgaon",
-  "iget vape gurugram",
-  "aaok vape gurugram",
-  "voopoo gurugram",
-  "vape delivery gurugram",
-  "same day vape delivery gurugram",
-  "30 minute vape delivery gurugram",
-  "express vape delivery gurugram",
-  "original vape gurugram",
-  "vape shop haryana",
-  "vape store cyber city",
-  "vape shop cyber hub",
-  "vape shop cyber city gurugram",
-  "vape flavours gurugram",
-  "best vape flavours gurgaon",
-  "vape blog gurugram",
-  "online vape delivery gurugram",
-  "remote vape delivery gurugram",
-  "best vape shop in gurugram",
-  "vape shop open now gurugram",
-  "e cigarette shop gurugram",
-  "pod vape gurugram",
-  "vape price gurugram",
-  "vape shop gurugram contact",
-  "vape shop gurugram faq",
-  "fruity vape flavours gurugram",
-  "ice vape flavours gurugram",
-  "dessert vape flavours gurugram",
-  "vape shop near me open now",
-  "vape shop gurgaon near me",
-  "vape shop gurgaon online",
-  "best vape shop gurgaon online",
-  "best vape shop gurgaon",
-  "online vape delivery gurgaon",
-  "vape delivery gurgaon",
-  "vape in gurgaon",
-  "vape store near me",
-  "disposable vape store gurgaon",
-  "iqos terea gurgaon",
-  "vape online delivery",
-  "vape delivery faridabad",
-  "vape delivery noida",
-  "vape shop delhi ncr",
-  ...locations.map((l) => `vape shop ${l.name.toLowerCase()}`),
-];
-
 export const metadata = {
   ...(SITE.url ? { metadataBase: new URL(SITE.url) } : {}),
   title: {
-    default: "Vape Shop Gurgaon & Gurugram | 30-40 Min Vape Delivery",
+    default: "Vape Shop Gurugram | Site Information",
     template: "%s | Vape Shop Gurugram"
   },
-  description: "Best vape shop in Gurgaon (Gurugram): online vape delivery in 30-40 min. Original Elf Bar, AAOK, IGET, VOOPOO & TEREA. COD, UPI, 24/7 WhatsApp.",
-  keywords: [...new Set(KEYWORDS)],
+  description: "Information about Vape Shop Gurugram. Product availability and services are subject to applicable law.",
   authors: [{ name: SITE.name }],
   creator: SITE.name,
   publisher: SITE.name,
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  robots: SEO_ROBOTS,
   openGraph: {
     type: "website",
     locale: "en_IN",
     siteName: SITE.name,
-    title: "Vape Shop Gurgaon & Gurugram | 30-40 Min Vape Delivery",
-    description: "Buy 100% authentic disposable vapes, Elf Bar, AAOK, IGET & VOOPOO vape kits in Gurugram. 30-40 min express delivery across Cyber City, Golf Course Road, Sohna Road & all sectors. Cash on delivery available.",
+    title: "Vape Shop Gurugram | Site Information",
+    description: "Information about Vape Shop Gurugram. Product availability and services are subject to applicable law.",
     images: shareImages([
       {
         url: "/assets/og-logo.jpg",
@@ -106,8 +41,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vape Shop Gurgaon & Gurugram | 30-40 Min Vape Delivery",
-    description: "Buy 100% authentic disposable vapes, Elf Bar, AAOK, IGET & VOOPOO vape kits in Gurugram. Express delivery across all sectors.",
+    title: "Vape Shop Gurugram | Site Information",
+    description: "Information about Vape Shop Gurugram. Product availability and services are subject to applicable law.",
     images: shareImages(["/assets/og-logo.jpg"]),
   },
   other: {
@@ -168,10 +103,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }}
-        />
+        {SEO_INDEXABLE && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }}
+          />
+        )}
       </head>
       <body>
         <CartProvider>

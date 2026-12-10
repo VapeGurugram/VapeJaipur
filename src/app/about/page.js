@@ -5,7 +5,6 @@ import { canonical } from '../../data/site';
 export const metadata = {
   title: { absolute: "About Us | Vape Shop Gurugram – Premium Vapes & Express Delivery in Gurgaon" },
   description: "Discover Vape Shop Gurugram – #1 vape store for 100% authentic disposable vapes, Elf Bar, AAOK, IGET and VOOPOO vape kits in Gurugram (Gurgaon), Haryana. 24/7 WhatsApp ordering with express delivery to Cyber City, Cyber Hub and every sector.",
-  keywords: "vape shop gurugram, vape shop gurgaon, buy vapes online gurugram, elf bar gurugram, aaok vape gurugram, iget vape gurugram, voopoo gurugram, disposable vape delivery gurugram, vape store gurugram, vape store cyber city, vape shop cyber hub",
   alternates: canonical('/about'),
 };
 

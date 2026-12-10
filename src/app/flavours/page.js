@@ -1,21 +1,12 @@
 import Link from 'next/link';
 import ProductCard from '../ProductCard';
 import { products } from '../../data/products';
-import { SITE, OG_IMAGE, abs, canonical, shareImages, waLink, toJsonLd } from '../../data/site';
+import { SITE, SEO_INDEXABLE, OG_IMAGE, abs, canonical, shareImages, waLink, toJsonLd } from '../../data/site';
 import { PinIcon } from '../Icons';
 
 export const metadata = {
   title: { absolute: 'Vape Flavours in Gurugram | Fruity, Ice, Dessert & Dual-Flavour Vapes' },
   description: 'Browse disposable vape flavours available in Gurugram (Gurgaon) by profile — fruity, ice & menthol, dessert and dual-flavour devices from Elf Bar, AAOK and IGET.',
-  keywords: [
-    'vape flavours gurugram',
-    'vape flavours gurgaon',
-    'fruity vape flavours gurugram',
-    'ice vape flavours gurugram',
-    'menthol vape gurugram',
-    'dessert vape flavours gurugram',
-    'best vape flavour gurugram',
-  ],
   alternates: canonical('/flavours'),
   openGraph: {
     type: 'website',
@@ -88,7 +79,7 @@ export default function FlavoursPage() {
 
   return (
     <main className="ab-page loc-page">
-      {SITE.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(itemListLd) }} />}
+      {SEO_INDEXABLE && SITE.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(itemListLd) }} />}
 
       <section className="ab-hero loc-hero">
         <div className="ab-hero-glow" aria-hidden="true"></div>

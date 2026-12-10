@@ -1,17 +1,10 @@
 import Link from 'next/link';
-import { SITE, abs, canonical, toJsonLd, waLink } from '../../data/site';
+import { SITE, SEO_INDEXABLE, abs, canonical, toJsonLd, waLink } from '../../data/site';
 import { PinIcon } from '../Icons';
 
 export const metadata = {
   title: { absolute: 'Contact Us | Vape Shop Gurugram – WhatsApp Order & Delivery Help' },
   description: 'Contact Vape Shop Gurugram for orders, delivery questions or support. WhatsApp +91 98282 75698, 24/7. Serving Cyber City, Golf Course Road, Sohna Road and all of Gurugram (Gurgaon).',
-  keywords: [
-    'contact vape shop gurugram',
-    'vape shop gurugram phone number',
-    'vape shop gurgaon contact',
-    'vape delivery helpline gurugram',
-    'whatsapp vape order gurugram',
-  ],
   alternates: canonical('/contact'),
 };
 
@@ -56,7 +49,7 @@ export default function ContactPage() {
 
   return (
     <main className="ab-page loc-page">
-      {SITE.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(contactLd) }} />}
+      {SEO_INDEXABLE && SITE.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(contactLd) }} />}
 
       <section className="ab-hero loc-hero">
         <div className="ab-hero-glow" aria-hidden="true"></div>

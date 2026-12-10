@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import ProductCard from '../../ProductCard';
 import { products } from '../../../data/products';
 import { locations, getLocation, locationKeywords } from '../../../data/locations';
-import { SITE, OG_IMAGE, abs, canonical, shareImages, waLink, toJsonLd } from '../../../data/site';
+import { SITE, SEO_INDEXABLE, OG_IMAGE, abs, canonical, shareImages, waLink, toJsonLd } from '../../../data/site';
 import { PinIcon } from '../../Icons';
 
 // Only the areas listed in locations.js exist; anything else is a 404.
@@ -35,7 +35,6 @@ export async function generateMetadata({ params }) {
   return {
     title: { absolute: pageTitle(loc) },
     description,
-    keywords: locationKeywords(loc),
     alternates: canonical(url),
     // openGraph/twitter replace the layout's values, so repeat the shared fields here.
     openGraph: {
@@ -135,9 +134,9 @@ export default async function AreaPage({ params }) {
 
   return (
     <main className="ab-page loc-page">
-      {SITE.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbLd) }} />}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(storeLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqLd) }} />
+      {SEO_INDEXABLE && SITE.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbLd) }} />}
+      {SEO_INDEXABLE && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(storeLd) }} />}
+      {SEO_INDEXABLE && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqLd) }} />}
 
       {/* Hero */}
       <section className="ab-hero loc-hero">

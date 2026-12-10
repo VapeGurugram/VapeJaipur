@@ -1,4 +1,4 @@
-import { SITE } from '../data/site';
+import { SITE, SEO_INDEXABLE } from '../data/site';
 
 export default function robots() {
   return {
@@ -6,7 +6,7 @@ export default function robots() {
       userAgent: '*',
       allow: '/',
     },
-    // Sitemap URLs must be absolute, so only list it once a domain is set.
-    ...(SITE.url ? { sitemap: `${SITE.url}/sitemap.xml` } : {}),
+    // Do not advertise a sitemap until indexable content is approved.
+    ...(SITE.url && SEO_INDEXABLE ? { sitemap: `${SITE.url}/sitemap.xml` } : {}),
   };
 }

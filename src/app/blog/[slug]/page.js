@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { posts, getPost, relatedPosts, postKeywords } from '../../../data/blog';
+import { posts, getPost, relatedPosts } from '../../../data/blog';
 import { products } from '../../../data/products';
 import { getLocation } from '../../../data/locations';
 import ProductCard from '../../ProductCard';
-import { SITE, abs, canonical, shareImages, waLink, toJsonLd } from '../../../data/site';
+import { SITE, SEO_INDEXABLE, abs, canonical, shareImages, waLink, toJsonLd } from '../../../data/site';
 
 export const dynamicParams = false;
 
@@ -24,7 +24,6 @@ export async function generateMetadata({ params }) {
   return {
     title: { absolute: `${post.title} | ${SITE.name} Blog` },
     description: post.description,
-    keywords: postKeywords(post),
     alternates: canonical(url),
     openGraph: {
       type: 'article',
@@ -119,9 +118,9 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <main className="ab-page loc-page blog-post-page">
-      {SITE.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbLd) }} />}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(articleLd) }} />
-      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqLd) }} />}
+      {SEO_INDEXABLE && SITE.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbLd) }} />}
+      {SEO_INDEXABLE && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(articleLd) }} />}
+      {SEO_INDEXABLE && faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqLd) }} />}
 
       <section className="ab-hero loc-hero blog-hero">
         <div className="ab-hero-glow" aria-hidden="true"></div>

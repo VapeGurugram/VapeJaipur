@@ -1,21 +1,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { posts, BLOG_CATEGORIES } from '../../data/blog';
-import { SITE, OG_IMAGE, abs, canonical, shareImages, waLink, toJsonLd } from '../../data/site';
+import { SITE, SEO_INDEXABLE, OG_IMAGE, abs, canonical, shareImages, waLink, toJsonLd } from '../../data/site';
 import { PinIcon } from '../Icons';
 
 export const metadata = {
   title: { absolute: 'Vape Blog Gurugram | Flavour Guides, Buying Tips & Brand Comparisons' },
   description: 'Vape flavour guides, buying tips and brand comparisons for Gurugram (Gurgaon) — Elf Bar, AAOK, IGET & VOOPOO flavours, online ordering and local delivery guides.',
-  keywords: [
-    'vape blog gurugram',
-    'vape blog gurgaon',
-    'vape flavours guide',
-    'online vape delivery guide',
-    'elf bar flavours blog',
-    'aaok vape guide',
-    'vape shop gurugram blog',
-  ],
   alternates: canonical('/blog'),
   openGraph: {
     type: 'website',
@@ -47,7 +38,7 @@ export default function BlogIndexPage() {
 
   return (
     <main className="ab-page loc-page">
-      {SITE.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(blogLd) }} />}
+      {SEO_INDEXABLE && SITE.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(blogLd) }} />}
 
       <section className="ab-hero loc-hero">
         <div className="ab-hero-glow" aria-hidden="true"></div>

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { products } from '../../data/products';
 import ProductCard from '../ProductCard';
-import { canonical, categoryHref } from '../../data/site';
+import { SEO_ROBOTS, canonical, categoryHref } from '../../data/site';
 
 
 const categories = [
@@ -28,13 +28,7 @@ export async function generateMetadata({ searchParams }) {
     return {
       title: { absolute: `${cat.label} in Gurugram | Buy Online` },
       description: `${cat.blurb} Fast delivery in Gurugram (Gurgaon), COD and UPI. Order on WhatsApp.`,
-      keywords: [
-        `${cat.label.toLowerCase()} gurugram`,
-        `${cat.label.toLowerCase()} gurgaon`,
-        `buy ${cat.label.toLowerCase()} online gurugram`,
-        'vape shop gurugram',
-        'vape shop gurgaon',
-      ],
+      robots: params.q || params.sort ? { index: false, follow: false } : SEO_ROBOTS,
       alternates: canonical(categoryHref(category)),
     };
   }
@@ -42,17 +36,7 @@ export async function generateMetadata({ searchParams }) {
   return {
     title: { absolute: "Shop All Vapes in Gurugram | Disposable Vapes & Pods" },
     description: "Shop disposable vapes, vape kits, pods and coils in Gurugram (Gurgaon). Elf Bar, AAOK, IGET and VOOPOO with fast delivery, COD and UPI.",
-    keywords: [
-      'shop vapes online gurugram',
-      'buy vape online gurgaon',
-      'disposable vape shop gurugram',
-      'vape kits gurugram',
-      'elf bar gurugram',
-      'aaok vape gurugram',
-      'iget vape gurugram',
-      'voopoo gurugram',
-      'terea gurugram',
-    ],
+    robots: params.q || params.sort ? { index: false, follow: false } : SEO_ROBOTS,
     alternates: canonical('/shop'),
   };
 }

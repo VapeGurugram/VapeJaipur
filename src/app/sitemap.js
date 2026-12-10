@@ -2,12 +2,12 @@ import { products } from '../data/products';
 import { locations } from '../data/locations';
 import { landings } from '../data/landings';
 import { posts } from '../data/blog';
-import { SITE, categoryHref } from '../data/site';
+import { SITE, SEO_INDEXABLE, categoryHref } from '../data/site';
 
 export default function sitemap() {
   const baseUrl = SITE.url;
-  // Sitemap URLs must be absolute, so return nothing until a domain is set.
-  if (!baseUrl) return [];
+  // Publish only absolute URLs that are approved for search.
+  if (!baseUrl || !SEO_INDEXABLE) return [];
   const now = new Date();
 
   const routes = [

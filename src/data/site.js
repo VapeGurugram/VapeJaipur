@@ -25,11 +25,25 @@ export const SITE = {
   geo: { lat: 28.4950, lng: 77.0895 },
 };
 
+// Commercial vape content stays out of search until the owner confirms that the
+// business and its advertising are lawful for the target jurisdiction.
+export const SEO_INDEXABLE = false;
+
+export const SEO_ROBOTS = {
+  index: SEO_INDEXABLE,
+  follow: SEO_INDEXABLE,
+  googleBot: {
+    index: SEO_INDEXABLE,
+    follow: SEO_INDEXABLE,
+  },
+};
+
 // Absolute URL for a path, or undefined while no domain is set (JSON.stringify drops undefined).
 export const abs = (path) => (SITE.url ? `${SITE.url}${path}` : undefined);
 
-// Canonical link tag, only when a domain is set.
-export const canonical = (path) => (SITE.url ? { canonical: path } : undefined);
+// Canonical link tag, only when a domain is set. Keep it absolute so previews
+// and crawlers cannot resolve it against a staging host.
+export const canonical = (path) => (SITE.url ? { canonical: abs(path) } : undefined);
 
 // Social-share images need an absolute URL, so skip them until a domain is set.
 export const shareImages = (list) => (SITE.url ? list : undefined);

@@ -1,12 +1,11 @@
 import Link from 'next/link';
-import { SITE, canonical, waLink } from '../../data/site';
+import { SITE, SEO_ROBOTS, canonical, waLink } from '../../data/site';
 
 export const metadata = {
   title: { absolute: 'Terms & Conditions | Vape Shop Gurugram' },
   description: 'Terms and conditions for ordering from Vape Shop Gurugram, including age restrictions, ordering, pricing and delivery terms.',
-  keywords: ['vape shop gurugram terms and conditions', 'vape shop gurgaon terms'],
   alternates: canonical('/terms-conditions'),
-  robots: { index: true, follow: true },
+  robots: SEO_ROBOTS,
 };
 
 export default function TermsPage() {

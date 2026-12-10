@@ -1,17 +1,9 @@
 import Link from 'next/link';
-import { SITE, abs, canonical, toJsonLd, waLink } from '../../data/site';
+import { SITE, SEO_INDEXABLE, abs, canonical, toJsonLd, waLink } from '../../data/site';
 
 export const metadata = {
   title: { absolute: 'FAQ | Vape Shop Gurugram – Ordering, Delivery, Payment & Flavours' },
   description: 'Answers to common questions about ordering, delivery time, cash on delivery, UPI payment, product authenticity and flavours at Vape Shop Gurugram (Gurgaon).',
-  keywords: [
-    'vape shop gurugram faq',
-    'vape delivery time gurugram',
-    'cod vape gurugram',
-    'vape shop gurgaon questions',
-    'authentic vape gurugram',
-    'vape flavours faq',
-  ],
   alternates: canonical('/faq'),
 };
 
@@ -66,7 +58,7 @@ export default function FaqPage() {
 
   return (
     <main className="ab-page loc-page">
-      {SITE.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqLd) }} />}
+      {SEO_INDEXABLE && SITE.url && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(faqLd) }} />}
 
       <section className="ab-hero loc-hero">
         <div className="ab-hero-glow" aria-hidden="true"></div>
