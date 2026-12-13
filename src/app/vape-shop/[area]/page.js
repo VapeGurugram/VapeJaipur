@@ -14,9 +14,12 @@ export function generateStaticParams() {
 }
 
 function pageTitle(loc) {
-  return loc.name.length > 16
-    ? `Vape Shop ${loc.name}, Gurugram | Vape Delivery`
-    : `Vape Shop ${loc.name}, Gurugram | Vape Store ${loc.name}`;
+  const options = [
+    `Vape Shop ${loc.name}, Gurugram | 30-40 Min Delivery`,
+    `Vape Shop ${loc.name} | 30-40 Min Vape Delivery (COD)`,
+    `Vape Shop ${loc.name}, Gurugram | Vape Delivery`,
+  ];
+  return options.find((t) => t.length <= 60) || options[options.length - 1];
 }
 
 function nearbyOf(loc) {

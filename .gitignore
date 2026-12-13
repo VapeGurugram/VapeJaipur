@@ -44,3 +44,7 @@ next-env.d.ts
 
 # local backups / scratch files
 backup_*/
+
+# Google service-account keys — never commit
+*-0db218e811b0.json
+meagle360-seo-*.json

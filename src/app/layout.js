@@ -16,10 +16,10 @@ const SEARCH_PRODUCTS = products.map(({ slug, title, image, price, category }) =
 export const metadata = {
   ...(SITE.url ? { metadataBase: new URL(SITE.url) } : {}),
   title: {
-    default: "Vape Shop Gurugram | Site Information",
+    default: "Vape Shop Gurugram | Disposable Vapes, Pods & Kits",
     template: "%s | Vape Shop Gurugram"
   },
-  description: "Information about Vape Shop Gurugram. Product availability and services are subject to applicable law.",
+  description: "Original disposable vapes, vape kits, pods & TEREA sticks in Gurugram (Gurgaon). Elf Bar, AAOK, IGET & VOOPOO with 30-40 min delivery, COD & UPI.",
   authors: [{ name: SITE.name }],
   creator: SITE.name,
   publisher: SITE.name,
@@ -28,8 +28,8 @@ export const metadata = {
     type: "website",
     locale: "en_IN",
     siteName: SITE.name,
-    title: "Vape Shop Gurugram | Site Information",
-    description: "Information about Vape Shop Gurugram. Product availability and services are subject to applicable law.",
+    title: "Vape Shop Gurugram | Disposable Vapes, Pods & Kits",
+    description: "Original disposable vapes, vape kits, pods & TEREA sticks in Gurugram (Gurgaon). Elf Bar, AAOK, IGET & VOOPOO with 30-40 min delivery, COD & UPI.",
     images: shareImages([
       {
         url: "/assets/og-logo.jpg",
@@ -41,8 +41,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vape Shop Gurugram | Site Information",
-    description: "Information about Vape Shop Gurugram. Product availability and services are subject to applicable law.",
+    title: "Vape Shop Gurugram | Disposable Vapes, Pods & Kits",
+    description: "Original disposable vapes, vape kits, pods & TEREA sticks in Gurugram (Gurgaon). Elf Bar, AAOK, IGET & VOOPOO with 30-40 min delivery, COD & UPI.",
     images: shareImages(["/assets/og-logo.jpg"]),
   },
   other: {

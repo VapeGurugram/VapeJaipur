@@ -103,8 +103,9 @@ export const posts = [
 
   {
     slug: 'elf-bar-flavours-guide-raya-ice-king-fs18000',
+    metaTitle: 'Elf Bar Flavours Guide: Raya D3, Ice King & FS18000',
     title: 'ELF BAR Flavours Guide: Raya D3 Pro, Ice King Pro, FS18000 & TE6000 Compared',
-    description: 'Confused between ELF BAR ranges? This guide compares Raya D3 Pro, Ice King Pro, FS18000 and TE6000 — puff counts, flavours and which one to buy in Gurugram.',
+    description: 'Best Elf Bar flavours in Gurgaon compared: Raya D3 Pro, Ice King Pro, FS18000 & TE6000. Puff counts, cooling levels & top picks to order.',
     category: 'Brand Guides',
     date: '2026-02-10',
     readTime: '6 min read',
@@ -155,8 +156,9 @@ export const posts = [
 
   {
     slug: 'aaok-high-puff-vape-guide-15000-to-90000',
+    metaTitle: 'AAOK 15000 to 90000 Puffs Guide: Models & Price',
     title: 'AAOK High-Puff Vapes Explained: 15,000 to 90,000 Puffs Compared',
-    description: 'AAOK disposables range from 15,000 to 90,000 puffs. Here is what changes between the AAOK 15000, 60000, ABAC 80000 and 90000 — and which to buy in Gurugram.',
+    description: 'AAOK 15000, 60000, ABAC 80000 & 90000 puffs compared: battery, flavours, price & best pick to order in Gurgaon with 30-40 min delivery.',
     category: 'Brand Guides',
     date: '2026-03-18',
     readTime: '5 min read',
@@ -380,8 +382,9 @@ export const posts = [
 
   {
     slug: 'iget-vs-elf-bar-vs-aaok-comparison',
+    metaTitle: 'IGET vs Elf Bar vs AAOK: Best Disposable Vape (2026)',
     title: 'IGET vs Elf Bar vs AAOK: Which Disposable Vape Wins in 2026?',
-    description: 'IGET, Elf Bar and AAOK are three of the most searched disposable vape brands in Gurugram. Here is an honest comparison of puff counts, flavours and hardware.',
+    description: 'IGET vs Elf Bar vs AAOK compared on puff count, flavour quality, battery & price in Gurgaon. Find which disposable vape actually lasts longest.',
     category: 'Brand Guides',
     date: '2026-08-19',
     readTime: '6 min read',
@@ -426,8 +429,9 @@ export const posts = [
 
   {
     slug: 'voopoo-drag-vs-argus-vape-kit-guide',
+    metaTitle: 'VOOPOO Drag vs Argus Pod Kit: Which Should You Buy?',
     title: 'VOOPOO Drag vs Argus: Which Vape Kit Should You Buy?',
-    description: 'VOOPOO Drag box mods vs VOOPOO Argus pod kits — here is the real difference in power, size and who each one is actually built for.',
+    description: 'VOOPOO Drag box mods vs VOOPOO Argus pod kits compared on power, size, coils & price in Gurgaon. Find the right kit for your style.',
     category: 'Brand Guides',
     date: '2026-09-11',
     readTime: '5 min read',

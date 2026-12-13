@@ -5,12 +5,12 @@ import { SEO_ROBOTS, canonical, categoryHref } from '../../data/site';
 
 
 const categories = [
-  { name: "ALL PRODUCTS", label: "All Products", param: undefined, blurb: "Browse premium authentic vapes, kits, pods and coils with fast express delivery across Gurugram." },
-  { name: "ELF BAR", label: "Elf Bar", param: "ELF BAR VAPE", blurb: "High-puff Elf Bar disposables: TE6000, EP8000, FS18000, Raya D3 and Ice King Pro." },
-  { name: "AAOK", label: "AAOK", param: "AAOK VAPE", blurb: "Ultra high-puff AAOK disposables from 15,000 up to 90,000 puffs." },
-  { name: "IGET VAPE", label: "IGET Vape", param: "IGET VAPE", blurb: "IGET MOVE B50000 dual-flavour rechargeable disposable." },
-  { name: "VAPE KITS", label: "Vape Kits", param: "VAPE KITS", blurb: "VOOPOO and Uwell vape kits, pods and coils." },
-  { name: "TEREA", label: "Terea", param: "TEREA", blurb: "TEREA heated tobacco sticks for IQOS ILUMA devices." },
+  { name: "ALL PRODUCTS", label: "All Products", param: undefined, metaTitle: "Buy Disposable Vapes, Pods & Kits Online | Gurugram Catalog", blurb: "Browse authentic Elf Bar, AAOK, IGET, VOOPOO kits, pods & TEREA sticks with 30-40 min delivery across Gurugram (COD & UPI)." },
+  { name: "ELF BAR", label: "Elf Bar", param: "ELF BAR VAPE", metaTitle: "Elf Bar Vapes in Gurugram | Best Price, 30-40 Min Delivery", blurb: "High-puff Elf Bar disposables: TE6000, EP8000, FS18000, Raya D3 and Ice King Pro." },
+  { name: "AAOK", label: "AAOK", param: "AAOK VAPE", metaTitle: "AAOK Vapes in Gurugram | 15K–90K Puffs, Fast Delivery", blurb: "Ultra high-puff AAOK disposables from 15,000 up to 90,000 puffs." },
+  { name: "IGET VAPE", label: "IGET Vape", param: "IGET VAPE", metaTitle: "IGET Vape in Gurugram | Original Dual-Flavour, COD", blurb: "IGET MOVE B50000 dual-flavour rechargeable disposable." },
+  { name: "VAPE KITS", label: "Vape Kits", param: "VAPE KITS", metaTitle: "Vape Kits & Pods in Gurugram | VOOPOO & Uwell, COD", blurb: "VOOPOO and Uwell vape kits, pods and coils." },
+  { name: "TEREA", label: "Terea", param: "TEREA", metaTitle: "IQOS TEREA Sticks in Gurugram | Buy Online, Fast Delivery", blurb: "TEREA heated tobacco sticks for IQOS ILUMA devices." },
 ];
 
 const sortOptions = [
@@ -26,7 +26,7 @@ export async function generateMetadata({ searchParams }) {
 
   if (category && cat) {
     return {
-      title: { absolute: `${cat.label} in Gurugram | Buy Online` },
+      title: { absolute: cat.metaTitle },
       description: `${cat.blurb} Fast delivery in Gurugram (Gurgaon), COD and UPI. Order on WhatsApp.`,
       robots: params.q || params.sort ? { index: false, follow: false } : SEO_ROBOTS,
       alternates: canonical(categoryHref(category)),
@@ -34,8 +34,8 @@ export async function generateMetadata({ searchParams }) {
   }
 
   return {
-    title: { absolute: "Shop All Vapes in Gurugram | Disposable Vapes & Pods" },
-    description: "Shop disposable vapes, vape kits, pods and coils in Gurugram (Gurgaon). Elf Bar, AAOK, IGET and VOOPOO with fast delivery, COD and UPI.",
+    title: { absolute: categories[0].metaTitle },
+    description: categories[0].blurb,
     robots: params.q || params.sort ? { index: false, follow: false } : SEO_ROBOTS,
     alternates: canonical('/shop'),
   };

@@ -20,18 +20,32 @@ function parseSpec(spec) {
   return m ? { key: m[1], value: m[2] } : { key: null, value: spec };
 }
 
+// Formats "Rs. 1,900.00" -> "₹1,900" for compact CTR-friendly SERP titles.
+function shortRupeePrice(price) {
+  const m = String(price || '').match(/\d[\d,]*/);
+  return m ? `₹${m[0]}` : '';
+}
+
 // Keeps the page title at or under ~60 characters so Google does not cut it off.
 // Adds the word "Vape" when the product name does not already say what it is ("Double Mango" -> "Double Mango Vape").
-function fitTitle(name) {
+function fitTitle(product) {
+  const name = product.title;
   const label = /vape|kit|pod|coil|stick|cartridge/i.test(name) ? name : `${name} Vape`;
-  const options = [`${label} | Buy Online in Gurgaon`, `${label} | Vape Shop Gurugram`, `${label} Gurgaon`, name];
+  const priceTag = shortRupeePrice(product.price);
+  const options = [
+    ...(priceTag ? [`${label} (${priceTag}) | Buy in Gurgaon`, `${label} | ${priceTag} Gurgaon`] : []),
+    `${label} | Buy Online in Gurgaon`,
+    `${label} | Vape Shop Gurugram`,
+    `${label} Gurgaon`,
+    name,
+  ];
   return options.find((t) => t.length <= 60) || name;
 }
 
 // Meta description with the price, so searches like "elf bar ep8000 price" match. Kept under ~155 characters.
 function fitDescription(product) {
   const options = [
-    `${product.title} price in Gurgaon: ${product.price}. Original, fast delivery across Gurugram, COD & UPI. Order on WhatsApp.`,
+    `${product.title} price in Gurgaon: ${product.price}. 100% original, 30-40 min delivery, COD & UPI. Order on WhatsApp.`,
     `${product.title} price in Gurgaon: ${product.price}. Original, fast delivery, COD & UPI. Order on WhatsApp.`,
     `${product.title}: ${product.price}. Original, fast delivery in Gurgaon. Order on WhatsApp.`,
   ];
@@ -49,20 +63,21 @@ export async function generateMetadata({ params }) {
   }
 
   const cleanDescription = fitDescription(product);
+  const cleanTitle = fitTitle(product);
 
   return {
-    title: { absolute: fitTitle(product.title) },
+    title: { absolute: cleanTitle },
     description: cleanDescription,
     alternates: canonical(`/product/${product.slug}`),
     openGraph: {
-      title: `${product.title} | Vape Shop Gurugram`,
+      title: cleanTitle,
       description: cleanDescription,
       url: abs(`/product/${product.slug}`),
       images: shareImages([{ url: product.image, alt: product.title }]),
     },
     twitter: {
       card: "summary_large_image",
-      title: `${product.title} | Vape Shop Gurugram`,
+      title: cleanTitle,
       description: cleanDescription,
       images: shareImages([product.image]),
     }
@@ -80,11 +95,12 @@ export default async function ProductPage({ params }) {
   // "Rs. 2,750.00" -> "2750" (ignore the dot in "Rs.")
   const priceMatch = (product.price || '').match(/\d[\d,]*(?:\.\d+)?/);
   const numericPrice = priceMatch ? priceMatch[0].replace(/,/g, '').replace(/\.0+$/, '') : '';
+  const imagePath = product.image.startsWith('/') ? product.image : '/' + product.image;
   const productJsonLd = {
     "@context": "https://schema.org/",
     "@type": "Product",
     "name": product.title,
-    "image": product.image.startsWith('/') ? product.image : '/' + product.image,
+    "image": abs(imagePath) || imagePath,
     "description": product.description || `Buy ${product.title} in Gurugram. Fast delivery, 100% authentic products.`,
     "brand": {
       "@type": "Brand",
@@ -93,8 +109,10 @@ export default async function ProductPage({ params }) {
     ...(numericPrice ? {
       "offers": {
         "@type": "Offer",
+        "url": abs(`/product/${product.slug}`),
         "priceCurrency": "INR",
         "price": numericPrice,
+        "itemCondition": "https://schema.org/NewCondition",
         "availability": "https://schema.org/InStock",
         "seller": {
           "@type": "Organization",

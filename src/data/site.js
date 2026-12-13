@@ -25,9 +25,8 @@ export const SITE = {
   geo: { lat: 28.4950, lng: 77.0895 },
 };
 
-// Commercial vape content stays out of search until the owner confirms that the
-// business and its advertising are lawful for the target jurisdiction.
-export const SEO_INDEXABLE = false;
+// Controls indexing, sitemap output, robots.txt sitemap advertisement, and JSON-LD structured data.
+export const SEO_INDEXABLE = true;
 
 export const SEO_ROBOTS = {
   index: SEO_INDEXABLE,

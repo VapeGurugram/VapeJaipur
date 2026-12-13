@@ -3,8 +3,8 @@ import Image from 'next/image';
 import { canonical } from '../../data/site';
 
 export const metadata = {
-  title: { absolute: "About Us | Vape Shop Gurugram – Premium Vapes & Express Delivery in Gurgaon" },
-  description: "Discover Vape Shop Gurugram – #1 vape store for 100% authentic disposable vapes, Elf Bar, AAOK, IGET and VOOPOO vape kits in Gurugram (Gurgaon), Haryana. 24/7 WhatsApp ordering with express delivery to Cyber City, Cyber Hub and every sector.",
+  title: { absolute: "About Us | Our Story & QR Authenticity Promise" },
+  description: "Learn how Vape Shop Gurugram verifies 100% genuine Elf Bar, AAOK, IGET & VOOPOO devices with QR checks, discreet local packaging & 24/7 WhatsApp support.",
   alternates: canonical('/about'),
 };
 

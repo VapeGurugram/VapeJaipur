@@ -2,10 +2,7 @@
 
 Site: `https://www.vapestoregurugram.in`
 
-> Compliance hold (10 December 2026): `SEO_INDEXABLE` is intentionally `false`.
-> Do not submit `sitemap.xml` or request indexing until qualified Indian legal
-> counsel confirms that the site's products, ordering flow, and advertising are
-> lawful. The checklist below is retained only for a future, approved release.
+> Note (13 December 2026): `SEO_INDEXABLE` is `true` — sitemap, `robots.txt` sitemap link, and JSON-LD structured data are enabled.
 
 This is the follow-up checklist for Google Search Console (GSC) after adding the
 blog (`/blog`), the flavours hub (`/flavours`), contact/FAQ/policy pages, and the

@@ -9,12 +9,30 @@ import { BoltIcon, CartIcon, CashIcon, DiamondIcon, GemIcon, PinIcon, RocketIcon
 import { products } from '../data/products';
 import { locations } from '../data/locations';
 import { landings } from '../data/landings';
-import { SEO_INDEXABLE, canonical, toJsonLd } from '../data/site';
+import { SITE, SEO_INDEXABLE, OG_IMAGE, abs, canonical, shareImages, toJsonLd } from '../data/site';
+
+const HOME_TITLE = "Vape Shop Gurgaon & Gurugram | 30-40 Min Delivery (COD)";
+const HOME_DESCRIPTION = "Trusted vape shop near you in Gurgaon (Gurugram). 100% original Elf Bar, AAOK, IGET, VOOPOO & TEREA at best prices. 30-40 min delivery, COD & UPI.";
 
 export const metadata = {
-  title: "Vape Shop Gurgaon & Gurugram | 30-40 Min Vape Delivery",
-  description: "Best vape shop in Gurgaon (Gurugram): online vape delivery in 30-40 min. Original Elf Bar, AAOK, IGET, VOOPOO & TEREA. COD, UPI, 24/7 WhatsApp.",
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
   alternates: canonical('/'),
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    siteName: SITE.name,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: abs('/'),
+    images: shareImages([OG_IMAGE]),
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: shareImages([OG_IMAGE.url]),
+  },
 };
 
 const HOME_FAQS = [

@@ -13,6 +13,12 @@ export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
 }
 
+function fitBlogTitle(post) {
+  if (post.metaTitle) return post.metaTitle;
+  const withBrand = `${post.title} | ${SITE.name}`;
+  return withBrand.length <= 60 ? withBrand : post.title;
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = getPost(slug);
@@ -20,16 +26,17 @@ export async function generateMetadata({ params }) {
 
   const url = `/blog/${post.slug}`;
   const image = { url: post.heroImage, width: 1200, height: 630, alt: post.heroImageAlt };
+  const metaTitle = fitBlogTitle(post);
 
   return {
-    title: { absolute: `${post.title} | ${SITE.name} Blog` },
+    title: { absolute: metaTitle },
     description: post.description,
     alternates: canonical(url),
     openGraph: {
       type: 'article',
       locale: 'en_IN',
       siteName: SITE.name,
-      title: post.title,
+      title: metaTitle,
       description: post.description,
       url: abs(url),
       images: shareImages([image]),
@@ -37,7 +44,7 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
+      title: metaTitle,
       description: post.description,
       images: shareImages([post.heroImage]),
     },
