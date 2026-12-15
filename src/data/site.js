@@ -11,9 +11,9 @@ export const SITE = {
   cityAlt: 'Gurgaon',
   state: 'Haryana',
   stateCode: 'IN-HR',
-  phoneDisplay: '+91 98282 75698',
-  phoneE164: '+919828275698',
-  whatsapp: '919828275698',
+  phoneDisplay: '+91 87086 91431',
+  phoneE164: '+918708691431',
+  whatsapp: '918708691431',
   address: {
     // TODO: replace with the exact shop address (must match the Google Business Profile).
     street: 'DLF Cyber City, DLF Phase 2',

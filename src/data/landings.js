@@ -536,7 +536,7 @@ export const landings = [
       },
       {
         q: 'What is the WhatsApp number for vape orders in Gurgaon?',
-        a: 'Our WhatsApp number is +91 98282 75698. We take orders 24/7.',
+        a: 'Our WhatsApp number is +91 87086 91431. We take orders 24/7.',
       },
       {
         q: 'Do I need to pay in advance?',

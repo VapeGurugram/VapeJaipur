@@ -4,7 +4,7 @@ import { PinIcon } from '../Icons';
 
 export const metadata = {
   title: { absolute: 'Contact Us | Vape Shop Gurugram – WhatsApp Order & Delivery Help' },
-  description: 'Contact Vape Shop Gurugram for orders, delivery questions or support. WhatsApp +91 98282 75698, 24/7. Serving Cyber City, Golf Course Road, Sohna Road and all of Gurugram (Gurgaon).',
+  description: 'Contact Vape Shop Gurugram for orders, delivery questions or support. WhatsApp +91 87086 91431, 24/7. Serving Cyber City, Golf Course Road, Sohna Road and all of Gurugram (Gurgaon).',
   alternates: canonical('/contact'),
 };
 
