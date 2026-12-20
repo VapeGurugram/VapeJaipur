@@ -38,7 +38,7 @@ export default function ProductCard({ product }) {
       </Link>
       <div className="shop-card-actions">
         <a
-          href={`https://wa.me/918708691431?text=${encodeURIComponent(message)}`}
+          href={`https://wa.me/917082956915?text=${encodeURIComponent(message)}`}
           target="_blank"
           rel="noreferrer"
           className="whatsapp-buy-btn"

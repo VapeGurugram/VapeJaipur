@@ -145,7 +145,7 @@ export default function Home() {
             </ul>
             <div className="jp-hero-cta">
               <Link href="/shop" className="jp-hero-btn">SHOP NOW</Link>
-              <a href="https://wa.me/918708691431" target="_blank" rel="noreferrer" className="jp-hero-btn jp-hero-btn-ghost">ORDER ON WHATSAPP</a>
+              <a href="https://wa.me/917082956915" target="_blank" rel="noreferrer" className="jp-hero-btn jp-hero-btn-ghost">ORDER ON WHATSAPP</a>
             </div>
           </div>
           <HeroImageSlider images={heroImages} />
